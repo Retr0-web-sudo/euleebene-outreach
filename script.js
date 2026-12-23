@@ -89,7 +89,25 @@ const CONTACT = {
 
   function fillContacts() {
     $$("[data-contact]").forEach((el) => { const v = CONTACT[el.dataset.contact]; if (v) el.textContent = v; });
-    $$('a[data-contact-href="email"]').forEach((a) => { const v = CONTACT.email; if (v && !v.startsWith("[")) a.href = "mailto:" + v; });
+    const hasEmail = CONTACT.email && !CONTACT.email.startsWith("[");
+    const hasPhone = CONTACT.phone && !CONTACT.phone.startsWith("[");
+    const phoneDigits = (CONTACT.phone || "").replace(/[^+\d]/g, "").replace(/^\+/, "");
+
+    $$('a[data-contact-href="email"]').forEach((a) => { if (hasEmail) a.href = "mailto:" + CONTACT.email; });
+
+    $$("[data-mailto-subject]").forEach((a) => {
+      const subj = encodeURIComponent(a.dataset.mailtoSubject || "");
+      const body = a.dataset.mailtoBody || "";
+      a.href = hasEmail ? `mailto:${CONTACT.email}?subject=${subj}&body=${body}` : "#give";
+      if (!hasEmail) a.addEventListener("click", (e) => { e.preventDefault(); document.querySelector("#give")?.scrollIntoView({behavior:"smooth"}); });
+    });
+
+    $$("[data-wa-text]").forEach((a) => {
+      const text = encodeURIComponent(a.dataset.waText || "Hello Euleebene Outreach");
+      a.href = (hasPhone && phoneDigits) ? `https://wa.me/${phoneDigits}?text=${text}` : "#give";
+      a.target = (hasPhone && phoneDigits) ? "_blank" : "";
+      if (hasPhone && phoneDigits) a.rel = "noopener";
+    });
   }
 
   /* ---------------- nav ---------------- */
