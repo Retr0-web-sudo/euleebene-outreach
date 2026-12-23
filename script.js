@@ -48,16 +48,20 @@ const CONTACT = {
   /* ---------------- language (EN / FR) ---------------- */
   const META = {
     index: {
-      en: { title: "Euleebene Outreach Worldwide — Hope for the woman in distress", desc: "Euleebene Outreach Worldwide stands with women facing abuse, poverty, depression and despair. Mission, vision, how we help, and ways to give, volunteer or partner." },
-      fr: { title: "Euleebene Outreach Worldwide — Espoir pour la femme en détresse", desc: "Euleebene Outreach Worldwide accompagne les femmes confrontées à la violence, à la pauvreté, à la dépression et au désespoir. Mission, vision, notre aide, et comment donner, bénévoler ou devenir partenaire." },
+      en: { title: "Euleebene Outreach Worldwide ? Hope for the woman in distress", desc: "Euleebene Outreach Worldwide stands with women facing abuse, poverty, depression and despair. Mission, vision, how we help, and ways to give, volunteer or partner." },
+      fr: { title: "Euleebene Outreach Worldwide ? Espoir pour la femme en d?tresse", desc: "Euleebene Outreach Worldwide accompagne les femmes confront?es ? la violence, ? la pauvret?, ? la d?pression et au d?sespoir. Mission, vision, notre aide, et comment donner, b?n?vole ou devenir partenaire." },
     },
     donate: {
-      en: { title: "Give, volunteer, partner — Euleebene Outreach Worldwide", desc: "Support women in distress: donate, volunteer your skills, or partner with Euleebene Outreach Worldwide." },
-      fr: { title: "Donner, bénévoler, partenaire — Euleebene Outreach Worldwide", desc: "Soutenez les femmes en détresse : faites un don, offrez vos compétences ou devenez partenaire d'Euleebene Outreach Worldwide." },
+      en: { title: "Give, volunteer, partner ? Euleebene Outreach Worldwide", desc: "Support women in distress: donate, volunteer your skills, or partner with Euleebene Outreach Worldwide." },
+      fr: { title: "Donner, b?n?vole, partenaire ? Euleebene Outreach Worldwide", desc: "Soutenez les femmes en d?tresse : faites un don, offrez vos comp?tences ou devenez partenaire d'Euleebene Outreach Worldwide." },
+    },
+    pilot: {
+      en: { title: "The Lom? Pilot ? Euleebene Outreach Worldwide", desc: "The first Hope For The Depressed Woman Projects pilot: four women in Lom?, Togo, six months of close support, launching January 2027." },
+      fr: { title: "Le pilote de Lom? ? Euleebene Outreach Worldwide", desc: "Le premier pilote Hope For The Depressed Woman Projects : quatre femmes ? Lom?, Togo, six mois d'accompagnement, lancement janvier 2027." },
     },
   };
   let current = "en";
-  const pageKey = () => (document.body && document.body.dataset.page === "donate") ? "donate" : "index";
+  const pageKey = () => { const p = document.body && document.body.dataset.page; return (p === "donate" || p === "pilot") ? p : "index"; };
 
   function applyLang(lang) {
     current = lang;
@@ -155,7 +159,7 @@ const CONTACT = {
         p.x += p.vx; p.y += p.vy;
         if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
         if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
-        ctx.beginPath(); ctx.fillStyle = `rgba(227,168,60,${p.a})`;
+        ctx.beginPath(); ctx.fillStyle = `rgba(200,148,62,${p.a * 0.55})`;
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       }
       // soft connections
@@ -164,7 +168,7 @@ const CONTACT = {
           const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
           const d = Math.sqrt(dx*dx + dy*dy);
           if (d < 120) {
-            ctx.beginPath(); ctx.strokeStyle = `rgba(87,167,115,${0.12 * (1 - d/120)})`;
+            ctx.beginPath(); ctx.strokeStyle = `rgba(122,58,74,${0.07 * (1 - d/120)})`;
             ctx.lineWidth = 0.6; ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
           }
         }
