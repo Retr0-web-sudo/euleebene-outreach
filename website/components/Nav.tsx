@@ -7,10 +7,10 @@ import { useLang, type Lang } from "@/lib/i18n";
 import { Icon, SproutMark } from "./Art";
 
 const NAV = [
-  { href: "/#mission", key: "mission", en: "Mission", fr: "Mission", active: null as string | null },
-  { href: "/#who-we-help", key: "who", en: "Who we help", fr: "Qui nous aidons", active: null as string | null },
-  { href: "/pilot", key: "pilot", en: "The pilot", fr: "Le pilote", active: "/pilot" },
-  { href: "/get-involved", key: "involved", en: "Get involved", fr: "S'impliquer", active: "involved" },
+  { href: "/foundation", key: "foundation", en: "Foundation", fr: "Fondation", active: "/foundation" as string | null },
+  { href: "/undertakings", key: "undertakings", en: "Undertakings", fr: "Projets", active: "/undertakings" as string | null },
+  { href: "/pilot", key: "pilot", en: "The pilot", fr: "Le pilote", active: "/pilot" as string | null },
+  { href: "/get-involved", key: "involved", en: "Get involved", fr: "S’impliquer", active: "involved" as string | null },
 ] as const;
 
 const INVOLVED_PATHS = ["/get-involved", "/give", "/volunteer", "/partner"];
@@ -18,7 +18,10 @@ const INVOLVED_PATHS = ["/get-involved", "/give", "/volunteer", "/partner"];
 function isActive(pathname: string, item: (typeof NAV)[number]): boolean {
   if (!item.active) return false;
   if (item.active === "/pilot") return pathname === "/pilot" || pathname.startsWith("/pilot/");
-  return INVOLVED_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"));
+  if (item.active === "involved") {
+    return INVOLVED_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"));
+  }
+  return pathname === item.active || pathname.startsWith(item.active + "/");
 }
 
 export default function Nav() {
@@ -47,8 +50,22 @@ export default function Nav() {
     root.style.overflow = "hidden";
 
     const panel = panelRef.current;
-    const first = panel?.querySelector<HTMLElement>("a, button");
-    first?.focus();
+    const focusFirst = () => {
+      const first = panel?.querySelector<HTMLElement>("a, button");
+      if (!first) return;
+      first.focus();
+      // The menu becomes focusable as soon as React removes `inert` and adds
+      // `is-open`. If that commit lands a tick later, or the browser has not
+      // yet flushed the inert state, force a reflow and try again next frame.
+      if (document.activeElement !== first) {
+        requestAnimationFrame(() => {
+          if (panelRef.current !== panel || !panel?.classList.contains("is-open")) return;
+          void panel.offsetWidth;
+          first.focus();
+        });
+      }
+    };
+    focusFirst();
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -58,7 +75,7 @@ export default function Nav() {
       }
       if (e.key !== "Tab" || !panel) return;
       const nodes = Array.from(
-        panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+        panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
       ).filter((n) => n.offsetParent !== null);
       if (!nodes.length) return;
       const firstNode = nodes[0];
@@ -96,10 +113,10 @@ export default function Nav() {
       className={`lang-btn${lang === value ? " is-on" : ""}`}
       onClick={() => setLang(value)}
       aria-pressed={lang === value}
-      aria-label={value === "en" ? "English" : "Français"}
       tabIndex={tabbable ? 0 : -1}
     >
-      {label}
+      <span aria-hidden="true">{label}</span>
+      <span className="sr-only">{value === "en" ? "English" : "Français"}</span>
     </button>
   );
 
@@ -107,16 +124,13 @@ export default function Nav() {
     <>
       <header className={`nav${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
         <div className="wrap nav-inner">
-          <Link
-            href="/"
-            className="brand"
-            aria-label={t("Euleebene Outreach Worldwide, home", "Euleebene Outreach Worldwide, accueil")}
-            onClick={close}
-          >
-            <SproutMark className="brand-mark" size={30} />
+          <Link href="/" className="brand" onClick={close}>
+            <SproutMark className="brand-mark" size={32} />
             <span className="brand-word">
-              Euleebene <em>Outreach</em>
+              <span className="brand-top">Euleebene</span>{" "}
+              <span className="brand-sub">Global Outreach</span>
             </span>
+            <span className="sr-only">, {t("home", "accueil")}</span>
           </Link>
 
           <nav className="nav-links" aria-label={t("Primary", "Navigation principale")}>
@@ -191,8 +205,8 @@ export default function Nav() {
             </div>
             <p className="mobile-menu-note">
               {t(
-                "Hope For The Depressed Woman Projects. Lomé, Togo.",
-                "Hope For The Depressed Woman Projects. Lomé, Togo.",
+                "A charity foundation. Hope For The Depressed Woman Projects is one of its project undertakings.",
+                "Une fondation caritative. Hope For The Depressed Woman Projects est l’un de ses projets.",
               )}
             </p>
           </div>

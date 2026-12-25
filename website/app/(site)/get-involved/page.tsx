@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useLang, usePageMeta } from "@/lib/i18n";
-import { ArchScene, Icon } from "@/components/Art";
+import { useLang, PageMeta } from "@/lib/i18n";
+import { Icon } from "@/components/Art";
+import { Scenery } from "@/components/Scenery";
+import { VerseBanner } from "@/components/Verse";
 import { ContactActions } from "@/components/ContactBits";
 
 const META = {
@@ -18,13 +20,16 @@ const META = {
 
 export default function GetInvolvedPage() {
   const { t, lang } = useLang();
-  usePageMeta(META);
   const fr = lang === "fr";
 
   return (
     <>
+      <PageMeta meta={META} />
       <section className="page-hero page-hero-involved" aria-labelledby="involved-title">
-        <div className="page-hero-bg" aria-hidden="true" />
+        <div className="page-hero-scene" aria-hidden="true">
+          <Scenery variant="dawn" />
+        </div>
+        <div className="page-hero-veil" aria-hidden="true" />
         <div className="wrap page-hero-grid">
           <div className="page-hero-copy">
             <nav className="crumbs" aria-label={t("Breadcrumb", "Fil d’Ariane")}>
@@ -45,8 +50,8 @@ export default function GetInvolvedPage() {
             </h1>
             <p className="page-hero-lede">
               {t(
-                "There is a place for your prayers, your skills, your network and your resources. Choose the way that fits you.",
-                "Il y a une place pour vos prières, vos compétences, votre réseau et vos ressources. Choisissez ce qui vous ressemble.",
+                "There is a place for your prayers, your skills, your network and your resources. Give, volunteer or partner with Euleebene Global Outreach, a charity foundation, and its undertaking Hope For The Depressed Woman Projects.",
+                "Il y a une place pour vos prières, vos compétences, votre réseau et vos ressources. Donnez, engagez-vous ou devenez partenaire d’Euleebene Global Outreach, fondation caritative, et de son projet Hope For The Depressed Woman Projects.",
               )}
             </p>
             <div className="hero-actions">
@@ -56,9 +61,16 @@ export default function GetInvolvedPage() {
               </Link>
             </div>
           </div>
-          <div className="page-hero-art">
-            <ArchScene variant="involved" />
-          </div>
+        </div>
+        <div className="wrap page-hero-meta">
+          <p>
+            <span>{t("Charity foundation", "Fondation caritative")}</span>
+            Euleebene Global Outreach
+          </p>
+          <p>
+            <span>{t("Current undertaking", "Projet actuel")}</span>
+            Hope For The Depressed Woman Projects
+          </p>
         </div>
       </section>
 
@@ -109,7 +121,7 @@ export default function GetInvolvedPage() {
 
             <article className="way reveal" style={{ transitionDelay: "90ms" }}>
               <span className="way-icon" aria-hidden="true">
-                <Icon name="hands" size={28} />
+                <Icon name="candle" size={28} />
               </span>
               <h3 className="display way-title">{t("Volunteer", "S’engager")}</h3>
               <p className="way-text">
@@ -166,13 +178,15 @@ export default function GetInvolvedPage() {
             </div>
             <ContactActions
               tone="light"
-              subject="Euleebene Outreach: I would like to get involved"
-              whatsappText="Hello Euleebene Outreach, I would like to get involved."
+              subject="Euleebene Global Outreach: I would like to get involved"
+              whatsappText="Hello Euleebene Global Outreach, I would like to get involved."
               emailLabel={t("Write to the team", "Écrire à l’équipe")}
             />
           </div>
         </div>
       </section>
+
+      <VerseBanner />
     </>
   );
 }

@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+
+# local environment (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Next.js build output
+website/.next/
+website/out/
+website/.vercel/
+website/next-env.d.ts
+*.tsbuildinfo
+
+# QA run artefacts: summaries in qa/reports and qa/lighthouse/reports/<label>/summary.* are kept
+qa/test-results/
+qa/playwright-report/
+qa/.state/
+qa/shots/
+qa/shots-*/
+qa/lighthouse/reports/**/*.html
+qa/lighthouse/reports/**/*.json
+!qa/lighthouse/reports/**/summary.json
+
+# pre-Next.js prototype (not deployed, contains an old stock portrait that the live site no longer uses)
+_legacy_static/
+
+# private sponsorship proposal (generated locally by build/make-proposal.js)
+Euleebene-Outreach-Pilot-Proposal.docx

@@ -1,25 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { useLang, usePageMeta } from "@/lib/i18n";
-import { ArchScene, Icon } from "@/components/Art";
+import { useLang, PageMeta } from "@/lib/i18n";
+import { Icon } from "@/components/Art";
+import { Scenery } from "@/components/Scenery";
+import { VerseBanner } from "@/components/Verse";
 import DonateForm from "@/components/forms/DonateForm";
 import GiveMethods from "@/components/GiveMethods";
 
 const META = {
   en: {
     title: "Give · Water for dry roots",
-    desc: "Give once or monthly to Hope For The Depressed Woman Projects. Record a giving pledge, see what your gift makes possible, and learn how every gift is receipted and reported.",
+    desc: "Give once or monthly to Euleebene Global Outreach, a charity foundation, toward its undertaking Hope For The Depressed Woman Projects. Record a giving pledge, see what your gift makes possible, and learn how every gift is receipted and reported.",
   },
   fr: {
     title: "Donner · De l’eau pour des racines assoiffées",
-    desc: "Donnez une fois ou chaque mois à Hope For The Depressed Woman Projects. Enregistrez une promesse de don, découvrez ce que votre don rend possible et comment chaque don est reçu et rapporté.",
+    desc: "Donnez une fois ou chaque mois à Euleebene Global Outreach, fondation caritative, pour son projet Hope For The Depressed Woman Projects. Enregistrez une promesse de don, découvrez ce que votre don rend possible et comment chaque don est reçu et rapporté.",
   },
 };
 
-const IMPACT: { icon: "hands" | "shield" | "mind" | "sprout" | "file"; title: { en: string; fr: string }; text: { en: string; fr: string } }[] = [
+const IMPACT: { icon: "heart" | "shield" | "candle" | "sprout" | "file"; title: { en: string; fr: string }; text: { en: string; fr: string } }[] = [
   {
-    icon: "hands",
+    icon: "heart",
     title: { en: "Urgent relief", fr: "Secours urgent" },
     text: {
       en: "Food, clothing and essential supplies for a woman and her children.",
@@ -35,7 +37,7 @@ const IMPACT: { icon: "hands" | "shield" | "mind" | "sprout" | "file"; title: { 
     },
   },
   {
-    icon: "mind",
+    icon: "candle",
     title: { en: "Care for body and mind", fr: "Soin du corps et de l’esprit" },
     text: {
       en: "Medical care, medicine, and access to counselling or psychosocial support.",
@@ -93,13 +95,16 @@ const HOW: { title: { en: string; fr: string }; text: { en: string; fr: string }
 
 export default function GivePage() {
   const { t, lang, pick } = useLang();
-  usePageMeta(META);
   const fr = lang === "fr";
 
   return (
     <>
+      <PageMeta meta={META} />
       <section className="page-hero page-hero-give" aria-labelledby="give-title">
-        <div className="page-hero-bg" aria-hidden="true" />
+        <div className="page-hero-scene" aria-hidden="true">
+          <Scenery variant="water" stars={false} />
+        </div>
+        <div className="page-hero-veil" aria-hidden="true" />
         <div className="wrap page-hero-grid">
           <div className="page-hero-copy">
             <nav className="crumbs" aria-label={t("Breadcrumb", "Fil d’Ariane")}>
@@ -136,9 +141,16 @@ export default function GivePage() {
               </Link>
             </div>
           </div>
-          <div className="page-hero-art">
-            <ArchScene variant="give" />
-          </div>
+        </div>
+        <div className="wrap page-hero-meta">
+          <p>
+            <span>{t("Charity foundation", "Fondation caritative")}</span>
+            Euleebene Global Outreach
+          </p>
+          <p>
+            <span>{t("Current undertaking", "Projet actuel")}</span>
+            Hope For The Depressed Woman Projects
+          </p>
         </div>
       </section>
 
@@ -256,6 +268,8 @@ export default function GivePage() {
           </div>
         </div>
       </section>
+
+      <VerseBanner />
     </>
   );
 }

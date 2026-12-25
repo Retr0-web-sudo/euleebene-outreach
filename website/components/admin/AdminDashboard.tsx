@@ -172,10 +172,10 @@ export default function AdminDashboard({ data, error }: { data: AdminData | null
   };
 
   return (
-    <div className="admin-dash">
+    <main id="main" tabIndex={-1} className="admin-dash">
       <header className="admin-top">
         <div>
-          <p className="admin-crumb">Euleebene Outreach Worldwide</p>
+          <p className="admin-crumb">Euleebene Global Outreach · charity foundation</p>
           <h1 className="admin-title">Admin workspace</h1>
         </div>
         <div className="admin-top-actions">
@@ -330,6 +330,6 @@ export default function AdminDashboard({ data, error }: { data: AdminData | null
         )}
         {pending ? <p className="admin-muted admin-saving">Refreshing…</p> : null}
       </section>
-    </div>
+    </main>
   );
 }

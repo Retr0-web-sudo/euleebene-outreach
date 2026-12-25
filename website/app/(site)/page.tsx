@@ -1,123 +1,116 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useLang, usePageMeta } from "@/lib/i18n";
-import { CRITERIA, PROMISES } from "@/lib/site";
-import { AmbientCanvas, ArchScene, Icon, VerseTree } from "@/components/Art";
+import { useLang, PageMeta } from "@/lib/i18n";
+import { BRAND, CRITERIA, HELP_STEPS, PROMISES, VALUES } from "@/lib/site";
+import { Icon } from "@/components/Art";
+import { Scenery } from "@/components/Scenery";
+import StructureMap from "@/components/StructureMap";
+import { VerseBand } from "@/components/Verse";
 import { ContactActions } from "@/components/ContactBits";
 
 const META = {
   en: {
-    title: "Euleebene Outreach Worldwide · Hope for the woman in distress",
-    desc: "A faith-inspired outreach standing with women facing depression, abuse, poverty and isolation. Home of Hope For The Depressed Woman Projects and its Lomé pilot.",
+    title: "Euleebene Global Outreach · A charity foundation standing with women in distress",
+    desc: "Euleebene Global Outreach is a charity foundation. Hope For The Depressed Woman Projects, one of its project undertakings, stands beside women facing depression, abuse, poverty and isolation. Lomé, Togo pilot from January 2027.",
   },
   fr: {
-    title: "Euleebene Outreach Worldwide · Espérance pour la femme en détresse",
-    desc: "Une action d’inspiration chrétienne aux côtés des femmes touchées par la dépression, la violence, la pauvreté et l’isolement. Pilote à Lomé, au Togo.",
+    title: "Euleebene Global Outreach · Une fondation caritative aux côtés des femmes en détresse",
+    desc: "Euleebene Global Outreach est une fondation caritative. Hope For The Depressed Woman Projects, l’un de ses projets, se tient aux côtés des femmes touchées par la dépression, la violence, la pauvreté et l’isolement. Pilote à Lomé, au Togo, dès janvier 2027.",
   },
 };
 
 export default function HomePage() {
   const { t, lang, pick } = useLang();
-  usePageMeta(META);
 
   const fr = lang === "fr";
 
   return (
     <>
+      <PageMeta meta={META} />
       {/* ---------------------------------------------------------------- */}
-      {/* Hero                                                             */}
+      {/* Hero: full-bleed scenery, foundation positioning                 */}
       {/* ---------------------------------------------------------------- */}
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-bg" aria-hidden="true" />
-        <div className="hero-canvas" aria-hidden="true">
-          <AmbientCanvas density={0.95} />
+      <section className="home-hero" aria-labelledby="hero-title">
+        <div className="home-hero-scene" aria-hidden="true">
+          <Scenery variant="dawn" />
         </div>
+        <div className="home-hero-veil" aria-hidden="true" />
 
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <h1 id="hero-title" className="hero-title">
+        <div className="wrap home-hero-inner">
+          <div className="home-hero-copy">
+            <h1 id="hero-title" className="home-hero-title">
               <span className="line">
                 {fr ? "Il y a de l’" : "There is "}
-                <em>{fr ? "espérance" : "hope"}</em>
+                <em>{fr ? "espérance" : "hope"}</em>{" "}
               </span>
               <span className="line">{fr ? "pour un arbre." : "for a tree."}</span>
             </h1>
-            <p className="hero-lede">
+            <p className="home-hero-lede">
               {t(
-                "We sit beside women carrying depression, abuse and isolation, and help hope take root again.",
-                "Nous marchons aux côtés des femmes touchées par la dépression, la violence et l’isolement, pour que l’espérance reprenne racine.",
+                "Euleebene Global Outreach is a charity foundation. Hope For The Depressed Woman Projects is one of its project undertakings. We stand beside women in distress.",
+                "Euleebene Global Outreach est une fondation caritative. Hope For The Depressed Woman Projects est l’un de ses projets. Nous nous tenons aux côtés des femmes en détresse.",
               )}
             </p>
-            <div className="hero-actions">
-              <Link href="#mission" className="btn btn-gold btn-lg">
-                {t("Discover the mission", "Découvrir la mission")}
+            <div className="home-hero-actions">
+              <Link href="/foundation" className="btn btn-gold btn-lg">
+                {t("Discover the foundation", "Découvrir la fondation")}
                 <Icon name="arrow" size={18} />
               </Link>
               <Link href="#verse" className="text-link">
-                {t("Read the verse", "Lire le verset")}
+                {t("Read the verse: Job 14:7–9", "Lire le verset : Job 14:7–9")}
               </Link>
-            </div>
-          </div>
-
-          <div className="hero-art">
-            <div className="arch-wrap">
-              <div className="arch-frame">
-                <Image
-                  src="/images/hero-portrait.jpg"
-                  alt={t(
-                    "Portrait of a young woman resting her hand near her chin, looking toward the camera in warm light.",
-                    "Portrait d’une jeune femme, la main posée près du menton, le regard tourné vers l’objectif dans une lumière chaude.",
-                  )}
-                  fill
-                  priority
-                  sizes="(max-width: 980px) 78vw, 420px"
-                  className="arch-img"
-                />
-                <div className="arch-shade" aria-hidden="true" />
-                <p className="arch-caption">
-                  {t("Every woman carries a story.", "Chaque femme porte une histoire.")}
-                  <br />
-                  <span>{t("The pilot begins with four.", "Le pilote commence avec quatre.")}</span>
-                </p>
-              </div>
-              <span className="arch-offset" aria-hidden="true" />
             </div>
           </div>
         </div>
 
-        <div className="wrap hero-foot">
-          <p>{t("A faith-inspired outreach", "Une action d’inspiration chrétienne")}</p>
-          <p>Hope For The Depressed Woman Projects</p>
-          <p>{t("Lomé, Togo · Pilot beginning January 2027", "Lomé, Togo · Pilote dès janvier 2027")}</p>
+        <div className="wrap home-hero-foot">
+          <p>
+            <span>{t("Charity foundation", "Fondation caritative")}</span>
+            Euleebene Global Outreach
+          </p>
+          <p>
+            <span>{t("One of its project undertakings", "L’un de ses projets")}</span>
+            Hope For The Depressed Woman Projects
+          </p>
+          <p>
+            <span>{t("Where the first pilot begins", "Où commence le premier pilote")}</span>
+            {t("Lomé, Togo · January 2027", "Lomé, Togo · Janvier 2027")}
+          </p>
         </div>
       </section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Mission                                                          */}
+      {/* Verse: Job 14:7–9, full KJV / Louis Segond 1910                   */}
       {/* ---------------------------------------------------------------- */}
-      <section id="mission" className="section theme-paper">
+      <VerseBand id="verse" />
+
+      {/* ---------------------------------------------------------------- */}
+      {/* Foundation: mission, vision, values                              */}
+      {/* ---------------------------------------------------------------- */}
+      <section id="foundation" className="section theme-paper foundation-intro">
         <div className="wrap">
           <header className="sec-head reveal">
             <h2 className="display sec-title">
               {fr ? (
                 <>
-                  Enracinés dans une <em>espérance discrète.</em>
+                  Une fondation, <em>pas seulement un projet.</em>
                 </>
               ) : (
                 <>
-                  Rooted in <em>quiet hope.</em>
+                  A foundation, <em>not just a project.</em>
                 </>
               )}
             </h2>
             <p className="sec-lede">
               {t(
-                "Euleebene Outreach Worldwide is a faith-inspired outreach founded to stand with women in crisis. Our flagship programme is Hope For The Depressed Woman Projects, and our first venture is a small pilot in Lomé, Togo.",
-                "Euleebene Outreach Worldwide est une action d’inspiration chrétienne fondée pour se tenir aux côtés des femmes en crise. Notre programme phare est Hope For The Depressed Woman Projects, et notre première initiative est un petit pilote à Lomé, au Togo.",
+                "Euleebene Global Outreach holds the mission, the trust and the accountability. Its undertakings are the concrete works through which that mission is carried out, each one named and reported plainly.",
+                "Euleebene Global Outreach porte la mission, la confiance et la redevabilité. Ses projets sont les œuvres concrètes par lesquelles cette mission se réalise, chacun nommé et rapporté simplement.",
               )}
             </p>
           </header>
+
+          <p className="positioning-statement display reveal">{pick(BRAND.positioning)}</p>
 
           <div className="mission-grid">
             <div className="mission-main reveal">
@@ -137,50 +130,58 @@ export default function HomePage() {
                   )}
                 </p>
               </div>
+              <div className="rework-actions">
+                <Link href="/foundation" className="btn btn-ghost-dark">
+                  {t("About the foundation", "La fondation")}
+                  <Icon name="arrow" size={17} />
+                </Link>
+                <Link href="/undertakings" className="text-link">
+                  {t("See the undertakings", "Voir les projets portés")}
+                </Link>
+              </div>
             </div>
 
             <div className="mission-values reveal" style={{ transitionDelay: "100ms" }}>
               <h3 className="mini-head">{t("What guides our work", "Ce qui guide notre travail")}</h3>
               <ul className="value-list">
-                <li>
-                  <h4>{t("Dignity", "Dignité")}</h4>
-                  <p>
-                    {t(
-                      "We help a woman stand, never kneel. She is a partner in her own recovery, not a case file.",
-                      "Nous aidons une femme à se relever, jamais à s’agenouiller. Elle est actrice de son propre relèvement, pas un dossier.",
-                    )}
-                  </p>
-                </li>
-                <li>
-                  <h4>{t("Confidentiality", "Confidentialité")}</h4>
-                  <p>
-                    {t(
-                      "Her story belongs to her. Nothing is published without her written consent.",
-                      "Son histoire lui appartient. Rien n’est publié sans son consentement écrit.",
-                    )}
-                  </p>
-                </li>
-                <li>
-                  <h4>{t("Accountability", "Redevabilité")}</h4>
-                  <p>
-                    {t(
-                      "Every gift is receipted, every file kept, every supporter informed.",
-                      "Chaque don est reçu contre reçu, chaque dossier conservé, chaque soutien informé.",
-                    )}
-                  </p>
-                </li>
-                <li>
-                  <h4>{t("Hope", "Espérance")}</h4>
-                  <p>
-                    {t(
-                      "We believe a cut-down tree can sprout again, and we work accordingly.",
-                      "Nous croyons qu’un arbre coupé peut reverdir, et nous travaillons en conséquence.",
-                    )}
-                  </p>
-                </li>
+                {VALUES.map((v) => (
+                  <li key={v.title.en}>
+                    <h4>{pick(v.title)}</h4>
+                    <p>{pick(v.text)}</p>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- */}
+      {/* Structure: foundation → undertaking → pilot                      */}
+      {/* ---------------------------------------------------------------- */}
+      <section id="structure" className="section theme-wine structure-section">
+        <div className="wrap">
+          <header className="sec-head reveal">
+            <h2 className="display sec-title">
+              {fr ? (
+                <>
+                  Une fondation. Une <em>ligne de confiance claire.</em>
+                </>
+              ) : (
+                <>
+                  One foundation. A <em>clear line of trust.</em>
+                </>
+              )}
+            </h2>
+            <p className="sec-lede">
+              {t(
+                "Every gift, promise and report belongs to the foundation. Each undertaking does one focused work, and stays small enough to be accountable for it.",
+                "Chaque don, chaque promesse et chaque rapport appartiennent à la fondation. Chaque projet accomplit une œuvre précise, et reste assez modeste pour en rendre compte.",
+              )}
+            </p>
+          </header>
+
+          <StructureMap />
         </div>
       </section>
 
@@ -219,7 +220,7 @@ export default function HomePage() {
               </p>
               <p>
                 {t(
-                  "Churches and community leaders see these women every week. They know their names, share their bread, and often lack even small funds to do something concrete. This is the woman our project is named for.",
+                  "Churches and community leaders see these women every week. They know their names, share their bread, and often lack even small funds to do something concrete. This is the woman our undertaking is named for.",
                   "Les Églises et les responsables communautaires voient ces femmes chaque semaine. Elles connaissent leurs noms, partagent leur pain, et manquent souvent du peu d’argent nécessaire pour agir concrètement. C’est pour elle que notre projet porte son nom.",
                 )}
               </p>
@@ -334,40 +335,6 @@ export default function HomePage() {
       </section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Verse                                                            */}
-      {/* ---------------------------------------------------------------- */}
-      <section id="verse" className="section theme-night verse" aria-label={t("Job 14:7–9", "Job 14:7–9")}>
-        <div className="wrap verse-grid">
-          <div className="verse-art reveal">
-            <VerseTree />
-          </div>
-          <figure className="verse-text reveal" style={{ transitionDelay: "120ms" }}>
-            <blockquote className="display verse-quote">
-              {fr ? (
-                <p>
-                  Un arbre a de l’espérance : Quand on le coupe, il repousse, Il produit encore des
-                  rejetons ; Quand sa racine a vieilli dans la terre, Quand son tronc meurt dans la
-                  poussière, Il reverdit à l’approche de l’eau, Il pousse des branches comme une
-                  jeune plante.
-                </p>
-              ) : (
-                <p>
-                  For there is hope of a tree, if it be cut down, that it will sprout again, and
-                  that the tender branch thereof will not cease. Though the root thereof wax old in
-                  the earth, and the stock thereof die in the ground; yet through the scent of water
-                  it will bud, and bring forth boughs like a plant.
-                </p>
-              )}
-            </blockquote>
-            <figcaption>
-              <span className="verse-ref">Job 14:7–9</span>
-              <span className="verse-version">{fr ? "Louis Segond 1910" : "King James Version"}</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      {/* ---------------------------------------------------------------- */}
       {/* How we help                                                      */}
       {/* ---------------------------------------------------------------- */}
       <section id="how-we-help" className="section theme-sand">
@@ -386,61 +353,26 @@ export default function HomePage() {
             </h2>
             <p className="sec-lede">
               {t(
-                "Our help is practical, personal and followed through. These are the four movements of every woman’s journey with us.",
-                "Notre aide est concrète, personnelle et menée jusqu’au bout. Voici les quatre temps du chemin parcouru avec chaque femme.",
+                "Our help is practical, personal and followed through. These are the four movements of every woman’s journey with Hope For The Depressed Woman Projects.",
+                "Notre aide est concrète, personnelle et menée jusqu’au bout. Voici les quatre temps du chemin parcouru avec chaque femme par Hope For The Depressed Woman Projects.",
               )}
             </p>
           </header>
 
           <div className="steps-grid">
-            <article className="step reveal">
-              <span className="step-icon" aria-hidden="true">
-                <Icon name="door" size={26} />
-              </span>
-              <h3>{t("Listen first.", "Écouter d’abord.")}</h3>
-              <p>
-                {t(
-                  "We meet her where she is, hear what has happened, and ask what she needs now. No lecture, no judgment, no promise we cannot keep.",
-                  "Nous la rencontrons là où elle en est, écoutons ce qui s’est passé et lui demandons ce dont elle a besoin maintenant. Sans leçon, sans jugement, sans promesse intenable.",
-                )}
-              </p>
-            </article>
-            <article className="step reveal" style={{ transitionDelay: "80ms" }}>
-              <span className="step-icon" aria-hidden="true">
-                <Icon name="heart" size={26} />
-              </span>
-              <h3>{t("Meet the first need.", "Répondre au premier besoin.")}</h3>
-              <p>
-                {t(
-                  "Food, clothing, medicine, safe transport or a safer place to sleep. The first help is adapted to her real situation and agreed with her.",
-                  "Nourriture, vêtements, médicaments, transport sûr ou lieu plus sûr pour dormir. La première aide s’adapte à sa situation réelle et se décide avec elle.",
-                )}
-              </p>
-            </article>
-            <article className="step reveal" style={{ transitionDelay: "160ms" }}>
-              <span className="step-icon" aria-hidden="true">
-                <Icon name="drop" size={26} />
-              </span>
-              <h3>{t("Plant something that lasts.", "Planter ce qui demeure.")}</h3>
-              <p>
-                {t(
-                  "A small grant to restart a trade, tools for work, and an introduction to trusted medical, counselling, legal or social services.",
-                  "Un petit appui pour relancer une activité, des outils de travail, et une orientation vers des services médicaux, psychologiques, juridiques ou sociaux de confiance.",
-                )}
-              </p>
-            </article>
-            <article className="step reveal" style={{ transitionDelay: "240ms" }}>
-              <span className="step-icon" aria-hidden="true">
-                <Icon name="sprout" size={26} />
-              </span>
-              <h3>{t("Come back.", "Revenir.")}</h3>
-              <p>
-                {t(
-                  "A visit or call every month for six months, written notes in her file, and a full report at the end. Someone coming back is what turns help into change.",
-                  "Une visite ou un appel chaque mois pendant six mois, des notes écrites dans son dossier, et un bilan complet à la fin. C’est le fait que quelqu’un revienne qui transforme l’aide en changement.",
-                )}
-              </p>
-            </article>
+            {HELP_STEPS.map((step, i) => (
+              <article
+                key={step.title.en}
+                className="step reveal"
+                style={{ transitionDelay: `${i * 80}ms` }}
+              >
+                <span className="step-icon" aria-hidden="true">
+                  <Icon name={step.icon} size={26} />
+                </span>
+                <h3>{pick(step.title)}</h3>
+                <p>{pick(step.text)}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -448,13 +380,22 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* Pilot teaser                                                     */}
       {/* ---------------------------------------------------------------- */}
-      <section className="section pilot-teaser">
+      <section className="section pilot-teaser" aria-labelledby="pilot-teaser-title">
         <div className="wrap pilot-grid">
-          <div className="pilot-art reveal">
-            <ArchScene variant="pilot" />
+          <div className="pilot-scene reveal">
+            <div className="pilot-scene-frame">
+              <Scenery variant="coast" lazy />
+            </div>
+            <p className="pilot-scene-caption">
+              <span>{t("The Lomé pilot", "Le pilote de Lomé")}</span>
+              {t(
+                "Where the first undertaking begins, in January 2027.",
+                "Où le premier projet commence, en janvier 2027.",
+              )}
+            </p>
           </div>
           <div className="pilot-copy reveal" style={{ transitionDelay: "100ms" }}>
-            <h2 className="display sec-title">
+            <h2 id="pilot-teaser-title" className="display sec-title">
               {fr ? (
                 <>
                   La première graine est un <em>pilote à Lomé.</em>
@@ -467,8 +408,8 @@ export default function HomePage() {
             </h2>
             <p className="sec-lede">
               {t(
-                "One venture under the foundation, deliberately small: four women, beginning in January 2027, with six months of personal follow-up. Small enough to keep every promise and account for every gift.",
-                "Une initiative de la fondation, volontairement modeste : quatre femmes, à partir de janvier 2027, avec six mois de suivi personnel. Assez petite pour tenir chaque promesse et rendre compte de chaque don.",
+                "Under Hope For The Depressed Woman Projects, the foundation’s first pilot is deliberately small: four women, beginning in January 2027, with six months of personal follow-up.",
+                "Au titre de Hope For The Depressed Woman Projects, le premier pilote de la fondation est volontairement modeste : quatre femmes, à partir de janvier 2027, avec six mois de suivi personnel.",
               )}
             </p>
             <dl className="mini-facts">
@@ -532,8 +473,8 @@ export default function HomePage() {
               <h3 className="display">{t("Give with purpose.", "Donner avec sens.")}</h3>
               <p>
                 {t(
-                  "Make a one-time or monthly pledge. Choose where it goes, and receive clear updates on what it made possible.",
-                  "Faites une promesse ponctuelle ou mensuelle. Choisissez sa destination et recevez des nouvelles claires sur ce qu’elle a rendu possible.",
+                  "Make a one-time or monthly pledge to the foundation for its pilot. Choose where it goes, and receive clear updates on what it made possible.",
+                  "Faites une promesse ponctuelle ou mensuelle à la fondation pour son pilote. Choisissez sa destination et recevez des nouvelles claires sur ce qu’elle a rendu possible.",
                 )}
               </p>
               <Link href="/give" className="involve-link">
@@ -544,13 +485,13 @@ export default function HomePage() {
 
             <article className="involve reveal" style={{ transitionDelay: "90ms" }}>
               <span className="involve-icon" aria-hidden="true">
-                <Icon name="hands" size={26} />
+                <Icon name="leaf" size={26} />
               </span>
-              <h3 className="display">{t("Lend your hands.", "Prêter vos mains.")}</h3>
+              <h3 className="display">{t("Lend your skills.", "Prêter vos compétences.")}</h3>
               <p>
                 {t(
-                  "Offer a professional skill: counselling, medicine, legal guidance, mentoring, social follow-up or logistics.",
-                  "Offrez une compétence : écoute psychologique, médecine, conseil juridique, mentorat, suivi social ou logistique.",
+                  "Offer a professional skill for a season: counselling, medicine, legal guidance, mentoring, social follow-up or logistics.",
+                  "Offrez une compétence professionnelle pour une saison : écoute psychologique, médecine, conseil juridique, mentorat, suivi social ou logistique.",
                 )}
               </p>
               <Link href="/volunteer" className="involve-link">
@@ -561,7 +502,7 @@ export default function HomePage() {
 
             <article className="involve reveal" style={{ transitionDelay: "180ms" }}>
               <span className="involve-icon" aria-hidden="true">
-                <Icon name="leaf" size={26} />
+                <Icon name="sprout" size={26} />
               </span>
               <h3 className="display">{t("Grow something together.", "Grandir ensemble.")}</h3>
               <p>
@@ -591,8 +532,8 @@ export default function HomePage() {
             </div>
             <ContactActions
               tone="light"
-              subject="Euleebene Outreach: I would like to help"
-              whatsappText="Hello Euleebene Outreach, I would like to help."
+              subject="Euleebene Global Outreach: I would like to help"
+              whatsappText="Hello Euleebene Global Outreach, I would like to help."
               emailLabel={t("Write to the team", "Écrire à l’équipe")}
             />
           </div>

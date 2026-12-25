@@ -1,15 +1,33 @@
 /* ------------------------------------------------------------------
-   Euleebene Outreach Worldwide: single source of truth
+   Euleebene Global Outreach: single source of truth
    ------------------------------------------------------------------
-   1. CONTACT: phone / email / giving details. Replace the bracketed
+   1. BRAND: the charity foundation, its current project undertaking
+      and the one-sentence positioning used across the site.
+   2. CONTACT: phone / email / giving details. Replace the bracketed
       placeholders with real details before sharing the site. Every
       mailto, WhatsApp link, giving row and contact line reads from
       here.
-   2. PLACES: the four places of the Lomé pilot. `false` = still open,
+   3. PLACES: the four places of the Lomé pilot. `false` = still open,
       `true` = supported. Set one to true as each place is covered.
+   4. Shared content: criteria, promises, values, help steps, volunteer
+      roles and partner lanes.
    ------------------------------------------------------------------ */
 
 export type Localized = { en: string; fr: string };
+
+export const BRAND = {
+  /** The charity foundation (umbrella). */
+  foundation: "Euleebene Global Outreach",
+  /** One of its project undertakings (the current, flagship one). */
+  undertaking: "Hope For The Depressed Woman Projects",
+  foundationRole: { en: "Charity foundation", fr: "Fondation caritative" } as Localized,
+  undertakingRole: { en: "Project undertaking", fr: "Projet porté" } as Localized,
+  positioning: {
+    en: "Euleebene Global Outreach is a charity foundation. Hope For The Depressed Woman Projects is one of its project undertakings.",
+    fr: "Euleebene Global Outreach est une fondation caritative. Hope For The Depressed Woman Projects est l’un de ses projets.",
+  } as Localized,
+  place: "Lomé, Togo",
+};
 
 export const CONTACT = {
   phone: "+233 257 278 400",
@@ -52,9 +70,9 @@ export const mailtoLink = (subject: string, body: string): string | null =>
 
 /* ----------------------------- shared content ----------------------------- */
 
-export const CRITERIA: Array<{ icon: "mother" | "mind" | "shield" | "hands"; title: Localized; text: Localized }> = [
+export const CRITERIA: Array<{ icon: "sprout" | "candle" | "shield" | "door"; title: Localized; text: Localized }> = [
   {
-    icon: "mother",
+    icon: "sprout",
     title: { en: "Struggling single mothers", fr: "Mères seules en difficulté" },
     text: {
       en: "Raising children alone, with no steady income and no family safety net.",
@@ -62,7 +80,7 @@ export const CRITERIA: Array<{ icon: "mother" | "mind" | "shield" | "hands"; tit
     },
   },
   {
-    icon: "mind",
+    icon: "candle",
     title: { en: "Depression and mental-health struggles", fr: "Dépression et troubles de santé mentale" },
     text: {
       en: "Living with depression, anxiety or hopelessness, often in silence.",
@@ -78,7 +96,7 @@ export const CRITERIA: Array<{ icon: "mother" | "mind" | "shield" | "hands"; tit
     },
   },
   {
-    icon: "hands",
+    icon: "door",
     title: { en: "Isolated and without support", fr: "Isolées et sans soutien" },
     text: {
       en: "Abandoned, displaced, or with no one to turn to in a crisis.",
@@ -103,6 +121,72 @@ export const PROMISES: Localized[] = [
   {
     en: "If a woman is in immediate danger, we connect her with the right emergency services.",
     fr: "Si une femme est en danger immédiat, nous l'orientons vers les services d'urgence compétents.",
+  },
+];
+
+export const VALUES: Array<{ title: Localized; text: Localized }> = [
+  {
+    title: { en: "Dignity", fr: "Dignité" },
+    text: {
+      en: "We help a woman stand, never kneel. She is a partner in her own recovery, not a case file.",
+      fr: "Nous aidons une femme à se relever, jamais à s’agenouiller. Elle est actrice de son propre relèvement, pas un dossier.",
+    },
+  },
+  {
+    title: { en: "Confidentiality", fr: "Confidentialité" },
+    text: {
+      en: "Her story belongs to her. Nothing is published without her written consent.",
+      fr: "Son histoire lui appartient. Rien n’est publié sans son consentement écrit.",
+    },
+  },
+  {
+    title: { en: "Accountability", fr: "Redevabilité" },
+    text: {
+      en: "Every gift is receipted, every file kept, every supporter informed.",
+      fr: "Chaque don est reçu contre reçu, chaque dossier conservé, chaque soutien informé.",
+    },
+  },
+  {
+    title: { en: "Hope", fr: "Espérance" },
+    text: {
+      en: "We believe a cut-down tree can sprout again, and we work accordingly.",
+      fr: "Nous croyons qu’un arbre coupé peut reverdir, et nous travaillons en conséquence.",
+    },
+  },
+];
+
+export const HELP_STEPS: Array<{ icon: "door" | "heart" | "drop" | "sprout"; title: Localized; text: Localized }> = [
+  {
+    icon: "door",
+    title: { en: "Listen first.", fr: "Écouter d’abord." },
+    text: {
+      en: "We meet her where she is, hear what has happened, and ask what she needs now. No lecture, no judgment, no promise we cannot keep.",
+      fr: "Nous la rencontrons là où elle en est, écoutons ce qui s’est passé et lui demandons ce dont elle a besoin maintenant. Sans leçon, sans jugement, sans promesse intenable.",
+    },
+  },
+  {
+    icon: "heart",
+    title: { en: "Meet the first need.", fr: "Répondre au premier besoin." },
+    text: {
+      en: "Food, clothing, medicine, safe transport or a safer place to sleep. The first help is adapted to her real situation and agreed with her.",
+      fr: "Nourriture, vêtements, médicaments, transport sûr ou lieu plus sûr pour dormir. La première aide s’adapte à sa situation réelle et se décide avec elle.",
+    },
+  },
+  {
+    icon: "drop",
+    title: { en: "Plant something that lasts.", fr: "Planter ce qui demeure." },
+    text: {
+      en: "A small grant to restart a trade, tools for work, and an introduction to trusted medical, counselling, legal or social services.",
+      fr: "Un petit appui pour relancer une activité, des outils de travail, et une orientation vers des services médicaux, psychologiques, juridiques ou sociaux de confiance.",
+    },
+  },
+  {
+    icon: "sprout",
+    title: { en: "Come back.", fr: "Revenir." },
+    text: {
+      en: "A visit or call every month for six months, written notes in her file, and a full report at the end. Someone coming back is what turns help into change.",
+      fr: "Une visite ou un appel chaque mois pendant six mois, des notes écrites dans son dossier, et un bilan complet à la fin. C’est le fait que quelqu’un revienne qui transforme l’aide en changement.",
+    },
   },
 ];
 

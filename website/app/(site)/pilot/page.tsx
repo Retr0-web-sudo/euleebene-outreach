@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useLang, usePageMeta } from "@/lib/i18n";
+import { useLang, PageMeta } from "@/lib/i18n";
 import { PLACES } from "@/lib/site";
-import { ArchScene, Icon } from "@/components/Art";
+import { Icon } from "@/components/Art";
+import { Scenery } from "@/components/Scenery";
+import { VerseBanner } from "@/components/Verse";
 import { ContactActions } from "@/components/ContactBits";
 
 const META = {
@@ -152,19 +154,24 @@ const CARE: { icon: "check" | "file" | "heart" | "lock"; title: { en: string; fr
 
 export default function PilotPage() {
   const { t, lang, pick } = useLang();
-  usePageMeta(META);
   const fr = lang === "fr";
   const allSupported = PLACES.length > 0 && PLACES.every(Boolean);
 
   return (
     <>
+      <PageMeta meta={META} />
       {/* Hero */}
       <section className="page-hero page-hero-pilot" aria-labelledby="pilot-title">
-        <div className="page-hero-bg" aria-hidden="true" />
+        <div className="page-hero-scene" aria-hidden="true">
+          <Scenery variant="coast" />
+        </div>
+        <div className="page-hero-veil" aria-hidden="true" />
         <div className="wrap page-hero-grid">
           <div className="page-hero-copy">
             <nav className="crumbs" aria-label={t("Breadcrumb", "Fil d’Ariane")}>
               <Link href="/">{t("Home", "Accueil")}</Link>
+              <span aria-hidden="true">/</span>
+              <Link href="/undertakings">{t("Undertakings", "Projets portés")}</Link>
               <span aria-hidden="true">/</span>
               <span aria-current="page">{t("The pilot", "Le pilote")}</span>
             </nav>
@@ -195,9 +202,16 @@ export default function PilotPage() {
               </Link>
             </div>
           </div>
-          <div className="page-hero-art">
-            <ArchScene variant="pilot" />
-          </div>
+        </div>
+        <div className="wrap page-hero-meta">
+          <p>
+            <span>{t("Charity foundation", "Fondation caritative")}</span>
+            Euleebene Global Outreach
+          </p>
+          <p>
+            <span>{t("Project undertaking", "Projet porté")}</span>
+            Hope For The Depressed Woman Projects
+          </p>
         </div>
       </section>
 
@@ -401,8 +415,8 @@ export default function PilotPage() {
                 )}
               </p>
               <ContactActions
-                subject="Euleebene Outreach: A place in the Lomé pilot"
-                whatsappText="Hello Euleebene Outreach, I would like to ask about a place in the Lomé pilot."
+                subject="Euleebene Global Outreach: A place in the Lomé pilot"
+                whatsappText="Hello Euleebene Global Outreach, I would like to ask about a place in the Lomé pilot."
                 emailLabel={t("Ask about a place", "Poser une question")}
                 tone="dark"
               />
@@ -484,6 +498,8 @@ export default function PilotPage() {
           </div>
         </div>
       </section>
+
+      <VerseBanner />
     </>
   );
 }

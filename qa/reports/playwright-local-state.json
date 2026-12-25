@@ -1,0 +1,13 @@
+{
+  "runId": "20261225035316",
+  "baseUrl": "http://127.0.0.1:3000",
+  "donationRef": "EOW-G-J35M575D",
+  "donateEmail": "qa+donate-20261225035316@qa.euleebene.test",
+  "donateName": "QA Donate 20261225035316",
+  "volunteerRef": "EOW-V-J6MTA69E",
+  "volunteerEmail": "qa+volunteer-20261225035316@qa.euleebene.test",
+  "partnerRef": "EOW-P-J9TI8E64",
+  "partnerEmail": "qa+partner-20261225035316@qa.euleebene.test",
+  "honeypotName": "QA Honeypot 20261225035316",
+  "honeypotRef": "EOW-G-JDSKCA81"
+}

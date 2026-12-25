@@ -37,10 +37,10 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="admin-login">
+    <main id="main" tabIndex={-1} className="admin-login">
       <div className="admin-login-box">
         <a className="admin-back" href="/">← Back to the site</a>
-        <h1 className="admin-title">Euleebene admin</h1>
+        <h1 className="admin-title">Euleebene Global Outreach admin</h1>
         <p className="admin-lede">
           Private workspace for the founding team. Sign in to see giving pledges, volunteer applications and
           partnership inquiries.
@@ -71,6 +71,6 @@ export default function AdminLogin() {
           </button>
         </form>
       </div>
-    </div>
+    </main>
   );
 }

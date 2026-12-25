@@ -77,13 +77,25 @@ export function useLang(): LangContextValue {
   return ctx;
 }
 
-/** Update the document title and description whenever the language changes. */
-export function usePageMeta(meta: { en: { title: string; desc: string }; fr: { title: string; desc: string } }) {
+/**
+ * Document metadata for a page, kept in sync with the active language.
+ * React 19 hoists <title> and <meta> into <head> during server rendering and
+ * updates them in place when the language changes, so the title is correct in
+ * the server HTML for crawlers and after a client-side EN/FR switch.
+ */
+export function PageMeta({ meta }: { meta: { en: { title: string; desc: string }; fr: { title: string; desc: string } } }) {
   const { lang } = useLang();
-  useEffect(() => {
-    const m = meta[lang];
-    document.title = m.title;
-    const el = document.querySelector('meta[name="description"]');
-    if (el) el.setAttribute("content", m.desc);
-  }, [lang, meta]);
+  const m = meta[lang];
+  // Every page title carries the foundation's name, once.
+  const title = /Euleebene Global Outreach/.test(m.title) ? m.title : `${m.title} · Euleebene Global Outreach`;
+  return (
+    <>
+      <title>{title}</title>
+      <meta name="description" content={m.desc} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={m.desc} />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={m.desc} />
+    </>
+  );
 }

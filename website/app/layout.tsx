@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import "./styles/fonts.css";
 import "./globals.css";
 import "./styles/chrome.css";
 import "./styles/home.css";
@@ -8,65 +8,58 @@ import "./styles/pages.css";
 import "./styles/forms.css";
 import "./styles/admin.css";
 import "./styles/responsive.css";
+import "./styles/rework.css";
 import { LangProvider } from "@/lib/i18n";
 import { CONTACT } from "@/lib/site";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-body",
-  display: "swap",
-});
+/* Self-hosted brand fonts (public/fonts, see styles/fonts.css). They are
+   declared here rather than via next/font so the four latin files are
+   preloaded from the first byte of the document and the browser can fetch
+   them in parallel with the stylesheets. */
+const FONT_PRELOADS = [
+  "/fonts/fraunces-latin.woff2",
+  "/fonts/fraunces-latin-italic.woff2",
+  "/fonts/source-sans-3-latin.woff2",
+  "/fonts/source-sans-3-latin-italic.woff2",
+];
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || CONTACT.siteUrl;
-const defaultTitle = "Euleebene Outreach Worldwide · Hope for the woman in distress";
-const defaultDescription =
-  "A faith-inspired outreach standing with women facing depression, abuse, poverty and isolation. Home of Hope For The Depressed Woman Projects and its Lomé pilot.";
-
+/*
+ * Titles and descriptions are rendered by each page through <PageMeta />
+ * (React 19 hoists <title> and <meta> into <head> on the server and keeps
+ * them in sync with the active language). This layout only owns the fields
+ * that are identical on every page, so the head never carries duplicates.
+ */
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: defaultTitle,
-    template: "%s · Euleebene Outreach Worldwide",
-  },
-  description: defaultDescription,
-  applicationName: "Euleebene Outreach Worldwide",
+  applicationName: "Euleebene Global Outreach",
   keywords: [
-    "Euleebene Outreach Worldwide",
+    "Euleebene Global Outreach",
+    "charity foundation",
     "Hope For The Depressed Woman Projects",
+    "project undertaking",
     "women in distress",
     "Lomé",
     "Togo",
-    "faith-inspired outreach",
+    "faith-inspired charity",
   ],
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Euleebene Outreach Worldwide",
-    title: defaultTitle,
-    description: defaultDescription,
+    siteName: "Euleebene Global Outreach",
     locale: "en_GB",
     images: [
       {
-        url: "/images/hero-portrait.jpg",
-        width: 1280,
-        height: 1600,
-        alt: "Portrait of a young woman in warm light.",
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Dawn over a savanna with an acacia tree silhouette and still water.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: defaultTitle,
-    description: defaultDescription,
-    images: ["/images/hero-portrait.jpg"],
+    images: ["/og.jpg"],
   },
 };
 
@@ -80,8 +73,11 @@ const revealScript = `try{if(!window.matchMedia('(prefers-reduced-motion: reduce
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${sourceSans.variable}`}>
+    <html lang="en">
       <head>
+        {FONT_PRELOADS.map((href) => (
+          <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
+        ))}
         <script dangerouslySetInnerHTML={{ __html: revealScript }} />
       </head>
       <body id="top">

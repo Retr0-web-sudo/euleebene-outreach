@@ -107,6 +107,12 @@
   padding-block: clamp(1.25rem, 4vw, 2.75rem) clamp(2.5rem, 5vw, 4rem);
 }
 
+/* The admin pages are the skip link's landing target (#main); no ring needed. */
+.admin-login:focus,
+.admin-dash:focus {
+  outline: none;
+}
+
 .admin-top {
   display: flex;
   flex-wrap: wrap;

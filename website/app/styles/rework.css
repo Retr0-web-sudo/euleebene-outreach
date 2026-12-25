@@ -1,0 +1,1413 @@
+/* ==================================================================
+   Rework layer
+   ------------------------------------------------------------------
+   Imported after responsive.css. It sets the foundation-first brand,
+   full-bleed scenery heroes, the Job 14:7-9 verse band and banners,
+   the foundation / undertaking structure map, and the new pages.
+   ================================================================== */
+
+/* ------------------------------------------------------------------
+   1. Brand lockup (two lines: Euleebene / Global Outreach)
+   ------------------------------------------------------------------ */
+
+.brand-word {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.16rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.brand-top {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+  font-size: 1.32rem;
+  font-weight: 430;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--bone);
+}
+
+.brand-sub {
+  font-family: var(--font-body), "Segoe UI", system-ui, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.brand-footer .brand-top {
+  font-size: 1.5rem;
+}
+
+.brand-footer .brand-sub {
+  font-size: 0.7rem;
+}
+
+/* ------------------------------------------------------------------
+   2. Scenery
+   ------------------------------------------------------------------ */
+
+/* Scenery images fill their decorative wrapper and crop from the right,
+   matching the artwork's xMaxYMid slice framing at every aspect ratio. */
+.scenery {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 50%;
+}
+
+.home-hero,
+.verse-band,
+.verse-banner {
+  --focus: var(--gold-bright);
+}
+
+/* ------------------------------------------------------------------
+   3. Home hero: full-bleed dawn savanna, foundation positioning
+   ------------------------------------------------------------------ */
+
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(680px, 100svh, 980px);
+  padding-top: var(--nav-h);
+  overflow: hidden;
+  color: var(--bone);
+  background: var(--night);
+}
+
+.home-hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(10, 5, 8, 0.66) 0%, rgba(10, 5, 8, 0.14) 22%, rgba(10, 5, 8, 0) 40%),
+    linear-gradient(90deg, rgba(10, 5, 8, 0.92) 0%, rgba(10, 5, 8, 0.8) 30%, rgba(10, 5, 8, 0.44) 56%, rgba(10, 5, 8, 0.04) 88%),
+    linear-gradient(0deg, rgba(10, 5, 8, 0.94) 0%, rgba(10, 5, 8, 0.5) 15%, rgba(10, 5, 8, 0) 36%);
+}
+
+.home-hero-inner {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(2.2rem, 5vw, 4rem);
+}
+
+.home-hero-copy {
+  min-width: 0;
+  max-width: 50rem;
+}
+
+.home-hero-title {
+  margin: 0;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+  font-size: clamp(3.1rem, 7.2vw, 6.9rem);
+  font-weight: 330;
+  line-height: 0.95;
+  letter-spacing: -0.036em;
+  color: var(--bone);
+  text-wrap: balance;
+}
+
+.home-hero-title .line {
+  display: block;
+}
+
+.home-hero-title .line + .line {
+  padding-left: 0.5em;
+  color: rgba(var(--bone-rgb), 0.96);
+}
+
+.home-hero-title em {
+  font-style: italic;
+  font-variation-settings: "SOFT" 70, "WONK" 1;
+  color: var(--gold-bright);
+}
+
+.home-hero-lede {
+  margin: clamp(1.35rem, 2.6vw, 2rem) 0 0;
+  max-width: 46ch;
+  color: rgba(var(--bone-rgb), 0.88);
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.4rem;
+  margin-top: clamp(1.6rem, 3vw, 2.3rem);
+}
+
+.home-hero-foot {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem clamp(1rem, 2.4vw, 2rem);
+  padding-block: 1.05rem 1.4rem;
+  border-top: 1px solid rgba(var(--gold-rgb), 0.3);
+}
+
+.home-hero-foot p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.005em;
+  color: rgba(var(--bone-rgb), 0.92);
+  text-wrap: pretty;
+}
+
+.home-hero-foot span {
+  font-family: var(--font-body), "Segoe UI", system-ui, sans-serif;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--gold);
+}
+
+/* ------------------------------------------------------------------
+   4. Verse band: Job 14:7-9 over still water
+   ------------------------------------------------------------------ */
+
+.verse-band {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(560px, 76vh, 760px);
+  padding-block: clamp(4.2rem, 8.5vw, 7rem);
+  overflow: hidden;
+  color: var(--bone);
+  background: var(--night);
+  border-top: 1px solid rgba(var(--gold-rgb), 0.24);
+  border-bottom: 1px solid rgba(var(--gold-rgb), 0.24);
+}
+
+.verse-band-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.verse-band-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 96% at 50% 48%, rgba(12, 6, 10, 0.54) 0%, rgba(12, 6, 10, 0.66) 56%, rgba(12, 6, 10, 0.8) 100%),
+    linear-gradient(180deg, rgba(12, 6, 10, 0.44) 0%, rgba(12, 6, 10, 0.14) 34%, rgba(12, 6, 10, 0.5) 100%);
+}
+
+.verse-band-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.verse-band-figure {
+  margin: 0 auto;
+  max-width: 62rem;
+  text-align: center;
+}
+
+.verse-band-quote {
+  margin: 0;
+}
+
+.verse-band-quote p {
+  margin: 0;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+  font-size: clamp(1.45rem, 2.9vw, 2.55rem);
+  font-weight: 350;
+  line-height: 1.34;
+  letter-spacing: -0.012em;
+  color: var(--bone);
+  text-wrap: pretty;
+}
+
+.verse-band-cite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem 0.85rem;
+  margin-top: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.verse-band-cite::before {
+  content: "";
+  flex: none;
+  width: 46px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.verse-band-ref {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-style: italic;
+  font-weight: 420;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: var(--gold-bright);
+}
+
+.verse-band-version {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+  color: rgba(var(--bone-rgb), 0.74);
+}
+
+/* ------------------------------------------------------------------
+   5. Verse banner: compact strip for interior pages
+   ------------------------------------------------------------------ */
+
+.verse-banner {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(2.6rem, 5vw, 4rem);
+  overflow: hidden;
+  color: var(--bone);
+  background: var(--night);
+  border-top: 1px solid rgba(var(--gold-rgb), 0.22);
+}
+
+.verse-banner-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.verse-banner-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(12, 6, 10, 0.84) 0%, rgba(12, 6, 10, 0.74) 50%, rgba(12, 6, 10, 0.88) 100%);
+}
+
+.verse-banner-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.2rem 2.5rem;
+}
+
+.verse-banner-quote {
+  flex: 1 1 34rem;
+  margin: 0;
+  max-width: 56ch;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 60, "WONK" 1;
+  font-size: clamp(1.35rem, 2.4vw, 2.05rem);
+  font-style: italic;
+  font-weight: 360;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--bone);
+  text-wrap: pretty;
+}
+
+.verse-banner-meta {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+}
+
+.verse-banner-cite {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: rgba(var(--bone-rgb), 0.74);
+}
+
+.verse-banner-cite span {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: 1.16rem;
+  font-style: italic;
+  font-weight: 420;
+  color: var(--gold-bright);
+}
+
+.verse-banner .text-link {
+  color: var(--gold-bright);
+  text-decoration-color: rgba(var(--gold-rgb), 0.45);
+}
+
+.verse-banner .text-link:hover {
+  color: var(--bone);
+  text-decoration-color: currentColor;
+}
+
+/* ------------------------------------------------------------------
+   6. Interior page heroes: scenery panel, single column, meta row
+   ------------------------------------------------------------------ */
+
+.page-hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.page-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(10, 5, 8, 0.64) 0%, rgba(10, 5, 8, 0.16) 24%, rgba(10, 5, 8, 0) 44%),
+    linear-gradient(90deg, rgba(10, 5, 8, 0.92) 0%, rgba(10, 5, 8, 0.78) 36%, rgba(10, 5, 8, 0.34) 64%, rgba(10, 5, 8, 0.05) 100%),
+    linear-gradient(0deg, rgba(10, 5, 8, 0.88) 0%, rgba(10, 5, 8, 0.3) 24%, rgba(10, 5, 8, 0) 46%);
+}
+
+.page-hero-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.page-hero-copy {
+  max-width: 52rem;
+}
+
+.page-hero-title {
+  max-width: 15ch;
+  font-size: clamp(2.6rem, 5.6vw, 5rem);
+}
+
+.page-hero-lede {
+  max-width: 50ch;
+  color: rgba(var(--bone-rgb), 0.88);
+}
+
+.page-hero-meta {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem clamp(1rem, 2.4vw, 2rem);
+  margin-top: clamp(2.2rem, 5vw, 3.6rem);
+  padding-top: 1.05rem;
+  border-top: 1px solid rgba(var(--gold-rgb), 0.3);
+}
+
+.page-hero-meta p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: 1.04rem;
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.005em;
+  color: rgba(var(--bone-rgb), 0.94);
+  text-wrap: pretty;
+}
+
+.page-hero-meta span {
+  font-family: var(--font-body), "Segoe UI", system-ui, sans-serif;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--gold);
+}
+
+/* ------------------------------------------------------------------
+   7. Foundation overview (home)
+   ------------------------------------------------------------------ */
+
+.positioning-statement {
+  margin: 0 0 clamp(2.2rem, 4.5vw, 3.6rem);
+  max-width: 42ch;
+  padding-left: clamp(1.1rem, 2.2vw, 1.8rem);
+  border-left: 2px solid var(--gold);
+  font-size: clamp(1.55rem, 2.9vw, 2.4rem);
+  font-weight: 380;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.rework-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.4rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* ------------------------------------------------------------------
+   8. Structure map: foundation -> undertaking -> pilot
+   ------------------------------------------------------------------ */
+
+.structure-section,
+.future-section,
+.faith-section {
+  overflow: hidden;
+}
+
+.structure-map {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 58rem;
+}
+
+.structure-tier {
+  position: relative;
+  padding-left: clamp(2.1rem, 3.8vw, 3rem);
+  padding-bottom: clamp(1.6rem, 3vw, 2.3rem);
+}
+
+.structure-tier:last-child {
+  padding-bottom: 0;
+}
+
+.structure-tier::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 1.55rem;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(var(--gold-rgb), 0.55), rgba(var(--gold-rgb), 0.16));
+}
+
+.structure-tier:last-child::before {
+  display: none;
+}
+
+.structure-dot {
+  position: absolute;
+  left: 0;
+  top: 0.38rem;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 5px rgba(var(--gold-rgb), 0.16);
+}
+
+.structure-tier.is-undertaking .structure-dot {
+  background: var(--gold-bright);
+  box-shadow: 0 0 0 6px rgba(var(--gold-rgb), 0.24);
+}
+
+.structure-body {
+  min-width: 0;
+}
+
+.structure-role {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-body), "Segoe UI", system-ui, sans-serif;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.012em;
+  color: var(--gold-bright);
+}
+
+.structure-card {
+  max-width: 46rem;
+}
+
+.structure-name {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  font-weight: 380;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+  text-wrap: balance;
+}
+
+.structure-note {
+  margin: 0 0 0.8rem;
+  max-width: 56ch;
+  color: rgba(var(--bone-rgb), 0.84);
+  font-size: var(--fs-body);
+  line-height: 1.62;
+}
+
+.structure-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  color: var(--gold-bright);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: rgba(var(--gold-rgb), 0.45);
+  transition:
+    color 0.25s var(--ease),
+    text-decoration-color 0.25s var(--ease);
+}
+
+.structure-link svg {
+  transition: transform 0.25s var(--ease);
+}
+
+.structure-link:hover {
+  color: var(--bone);
+  text-decoration-color: currentColor;
+}
+
+.structure-link:hover svg {
+  transform: translateX(3px);
+}
+
+.structure-tier.is-undertaking .structure-card {
+  padding: clamp(1.2rem, 2.4vw, 1.9rem);
+  border: 1px solid rgba(var(--gold-rgb), 0.38);
+  border-radius: var(--radius);
+  background: linear-gradient(150deg, rgba(250, 244, 233, 0.09), rgba(250, 244, 233, 0.03));
+}
+
+/* Light-surface variant (Undertakings page) */
+
+.theme-paper .structure-role,
+.theme-sand .structure-role {
+  color: var(--gold-ink);
+}
+
+.theme-paper .structure-name,
+.theme-sand .structure-name {
+  color: var(--ink);
+}
+
+.theme-paper .structure-note,
+.theme-sand .structure-note {
+  color: var(--ink-soft);
+}
+
+.theme-paper .structure-link,
+.theme-sand .structure-link {
+  color: var(--gold-ink);
+  text-decoration-color: rgba(122, 78, 22, 0.42);
+}
+
+.theme-paper .structure-link:hover,
+.theme-sand .structure-link:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.theme-paper .structure-tier::before,
+.theme-sand .structure-tier::before {
+  background: linear-gradient(to bottom, rgba(138, 90, 30, 0.5), rgba(138, 90, 30, 0.14));
+}
+
+.theme-paper .structure-dot,
+.theme-sand .structure-dot {
+  background: var(--gold-deep);
+  box-shadow: 0 0 0 5px rgba(138, 90, 30, 0.14);
+}
+
+.theme-paper .structure-tier.is-undertaking .structure-dot,
+.theme-sand .structure-tier.is-undertaking .structure-dot {
+  background: var(--gold-ink);
+  box-shadow: 0 0 0 6px rgba(138, 90, 30, 0.2);
+}
+
+.theme-paper .structure-tier.is-undertaking .structure-card,
+.theme-sand .structure-tier.is-undertaking .structure-card {
+  border-color: rgba(138, 90, 30, 0.4);
+  background: rgba(255, 253, 248, 0.58);
+}
+
+/* ------------------------------------------------------------------
+   9. Foundation page: pillars, faith, rules
+   ------------------------------------------------------------------ */
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.6rem, 3vw, 2.6rem);
+}
+
+.pillar {
+  min-width: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.2);
+}
+
+.pillar-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 1.1rem;
+  border: 1px solid rgba(138, 90, 30, 0.36);
+  border-radius: 50%;
+  background: rgba(var(--gold-rgb), 0.1);
+  color: var(--gold-deep);
+}
+
+.pillar h3 {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.pillar p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-body);
+  line-height: 1.64;
+}
+
+.faith-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.faith-copy,
+.faith-body {
+  min-width: 0;
+}
+
+.faith-copy .sec-title {
+  margin-bottom: 1.2rem;
+}
+
+.faith-copy .sec-lede {
+  max-width: 44ch;
+}
+
+.faith-body .lead-para {
+  margin: 0 0 1.2rem;
+  color: var(--bone);
+  text-wrap: pretty;
+}
+
+.faith-body p:not(.lead-para) {
+  margin: 0 0 1.05rem;
+  color: rgba(var(--bone-rgb), 0.84);
+  font-size: var(--fs-body);
+  line-height: 1.68;
+}
+
+.faith-body p:last-child {
+  margin-bottom: 0;
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.4rem) clamp(2rem, 4vw, 3.6rem);
+}
+
+.rule {
+  position: relative;
+  min-width: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.2);
+}
+
+.rule-mark {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold-deep);
+}
+
+.rule h3 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.rule p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-body);
+  line-height: 1.64;
+}
+
+/* ------------------------------------------------------------------
+   10. Undertakings page: future points, pilot panel, heading rhythm
+   ------------------------------------------------------------------ */
+
+.hope-steps-head {
+  margin-top: clamp(2.4rem, 4.5vw, 3.6rem);
+}
+
+.future-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.4rem, 2.8vw, 2.4rem);
+}
+
+.future-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  min-width: 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(var(--gold-rgb), 0.32);
+}
+
+.future-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-top: 0.1rem;
+  border: 1px solid rgba(var(--gold-rgb), 0.5);
+  border-radius: 50%;
+  color: var(--gold-bright);
+}
+
+.future-point h3 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  color: var(--bone);
+  text-wrap: balance;
+}
+
+.future-point p {
+  margin: 0;
+  color: rgba(var(--bone-rgb), 0.82);
+  font-size: var(--fs-body);
+  line-height: 1.62;
+}
+
+.hope-pilot {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(1.9rem, 4vw, 3.2rem);
+  overflow: hidden;
+  border-radius: var(--radius);
+  color: var(--bone);
+  background:
+    radial-gradient(70% 100% at 88% 0%, rgba(var(--gold-rgb), 0.17), transparent 54%),
+    radial-gradient(70% 95% at 4% 100%, rgba(90, 30, 51, 0.72), transparent 62%),
+    var(--night);
+}
+
+.hope-pilot-copy {
+  flex: 1 1 24rem;
+  min-width: 0;
+}
+
+.hope-pilot h3 {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+  font-weight: 370;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  color: var(--bone);
+  text-wrap: balance;
+}
+
+.hope-pilot h3 em {
+  font-style: italic;
+  color: var(--gold-bright);
+}
+
+.hope-pilot p {
+  margin: 0;
+  max-width: 52ch;
+  color: rgba(var(--bone-rgb), 0.8);
+  font-size: var(--fs-body);
+  line-height: 1.62;
+}
+
+.hope-pilot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.35rem;
+}
+
+.hope-pilot .text-link {
+  color: var(--gold-bright);
+  text-decoration-color: rgba(var(--gold-rgb), 0.45);
+}
+
+.hope-pilot .text-link:hover {
+  color: var(--bone);
+  text-decoration-color: currentColor;
+}
+
+/* ------------------------------------------------------------------
+   11. Home pilot teaser: framed coastal scenery
+   ------------------------------------------------------------------ */
+
+.pilot-scene {
+  min-width: 0;
+}
+
+.pilot-scene-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid rgba(var(--gold-rgb), 0.42);
+  border-radius: var(--radius);
+  background: #120912;
+  box-shadow: 0 34px 70px -40px rgba(0, 0, 0, 0.78);
+}
+
+.pilot-scene-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.7rem;
+  margin: 0.95rem 0 0;
+  color: rgba(var(--bone-rgb), 0.78);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.pilot-scene-caption span {
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* ------------------------------------------------------------------
+   12. Responsive refinements for the rework components
+   ------------------------------------------------------------------ */
+
+@media (max-width: 980px) {
+  .pilot-scene {
+    order: 2;
+  }
+
+  .pilot-copy {
+    order: 1;
+  }
+
+  .pilot-scene-frame {
+    max-width: 34rem;
+  }
+
+  .structure-map {
+    max-width: 100%;
+  }
+
+  .faith-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 3rem);
+  }
+
+  .faith-copy {
+    max-width: 46rem;
+  }
+
+  .pillars-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.4rem, 3.5vw, 2rem);
+  }
+
+  .pillar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1.1rem;
+    align-items: start;
+    padding-top: 1.35rem;
+  }
+
+  .pillar-icon {
+    grid-row: 1 / span 2;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 0;
+  }
+
+  .pillar h3 {
+    margin-bottom: 0.3rem;
+  }
+
+  .future-points {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+    max-width: 46rem;
+  }
+
+  .hope-pilot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hope-pilot-copy {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .page-hero-title {
+    max-width: 17ch;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-hero {
+    min-height: clamp(600px, 92svh, 860px);
+  }
+
+  .home-hero-veil {
+    background:
+      linear-gradient(180deg, rgba(10, 5, 8, 0.72) 0%, rgba(10, 5, 8, 0.6) 42%, rgba(10, 5, 8, 0.88) 100%);
+  }
+
+  .home-hero-inner {
+    align-items: flex-end;
+    padding-block: clamp(2rem, 6vw, 3.2rem);
+  }
+
+  .home-hero-title {
+    font-size: clamp(2.55rem, 10.6vw, 4.4rem);
+  }
+
+  .home-hero-title .line + .line {
+    padding-left: 0.2em;
+  }
+
+  .home-hero-lede {
+    font-size: var(--fs-body);
+    line-height: 1.6;
+  }
+
+  .home-hero-foot {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 0.25rem 0.9rem;
+  }
+
+  .home-hero-foot p {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.55rem;
+    padding: 0.55rem 0;
+    font-size: 1rem;
+  }
+
+  .home-hero-foot p + p {
+    border-top: 1px solid rgba(var(--gold-rgb), 0.14);
+  }
+
+  .verse-band {
+    min-height: auto;
+    padding-block: clamp(3.4rem, 9vw, 4.8rem);
+  }
+
+  .verse-band-quote p {
+    font-size: clamp(1.3rem, 4.6vw, 1.9rem);
+    line-height: 1.38;
+  }
+
+  .verse-band-cite::before {
+    width: 28px;
+  }
+
+  .verse-banner-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 0.35rem 1.2rem;
+  }
+
+  .verse-banner-cite {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .verse-banner-quote {
+    flex-basis: 100%;
+  }
+
+  .page-hero-veil {
+    background:
+      linear-gradient(180deg, rgba(10, 5, 8, 0.7) 0%, rgba(10, 5, 8, 0.58) 44%, rgba(10, 5, 8, 0.88) 100%);
+  }
+
+  .page-hero-meta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .positioning-statement {
+    max-width: 100%;
+  }
+
+  .structure-name {
+    font-size: clamp(1.45rem, 5.2vw, 1.85rem);
+  }
+
+  .structure-role {
+    margin-bottom: 0.35rem;
+  }
+
+  .hope-pilot {
+    padding: 1.5rem 1.35rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .rules-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-hero-actions {
+    gap: 0.65rem 1.1rem;
+  }
+
+  .verse-band-quote p {
+    font-size: clamp(1.22rem, 4.5vw, 1.55rem);
+  }
+
+  .pillar {
+    column-gap: 0.9rem;
+  }
+
+  .pillar-icon {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-top {
+    font-size: 1.18rem;
+  }
+
+  .brand-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+
+  .brand-footer .brand-top {
+    font-size: 1.34rem;
+  }
+
+  .brand-footer .brand-sub {
+    font-size: 0.64rem;
+    letter-spacing: 0.13em;
+  }
+
+  .home-hero {
+    min-height: clamp(600px, 88svh, 780px);
+  }
+
+  .home-hero-title {
+    font-size: clamp(2.45rem, 11.6vw, 3.4rem);
+    letter-spacing: -0.03em;
+  }
+
+  .home-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-hero-actions .btn {
+    width: 100%;
+  }
+
+  .home-hero-actions .text-link {
+    justify-content: center;
+  }
+
+  .page-hero-meta p,
+  .home-hero-foot p {
+    font-size: 0.98rem;
+  }
+
+  .structure-tier {
+    padding-left: 1.9rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .structure-tier::before {
+    left: 5.5px;
+  }
+
+  .structure-dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .structure-tier.is-undertaking .structure-card {
+    padding: 1.1rem 1rem;
+  }
+
+  .structure-note {
+    margin-bottom: 0.45rem;
+  }
+
+  .hope-pilot {
+    padding: 1.4rem 1.15rem;
+  }
+
+  .hope-pilot-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .hope-pilot-actions .btn {
+    width: 100%;
+  }
+
+  .hope-pilot-actions .text-link {
+    justify-content: center;
+  }
+
+  .verse-banner-quote {
+    font-size: clamp(1.25rem, 5.2vw, 1.55rem);
+  }
+
+  .pilot-scene-frame {
+    aspect-ratio: 5 / 4;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-hero-title {
+    font-size: 2.35rem;
+  }
+
+  .page-hero-title {
+    font-size: 2.15rem;
+  }
+
+  .verse-band-quote p {
+    font-size: 1.16rem;
+  }
+
+  .verse-band-ref {
+    font-size: 1.1rem;
+  }
+
+  .brand-top {
+    font-size: 1.1rem;
+  }
+
+  .brand-sub {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+
+  .structure-tier {
+    padding-left: 1.7rem;
+  }
+
+  .pillar {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.7rem;
+  }
+
+  .pillar-icon {
+    grid-row: auto;
+  }
+}
+
+/* French hero title: keeps "Il y a de l’espérance" on one line */
+
+html[lang="fr"] .home-hero-title {
+  font-size: clamp(2.9rem, 6vw, 5.9rem);
+}
+
+@media (max-width: 760px) {
+  html[lang="fr"] .home-hero-title {
+    font-size: clamp(2.4rem, 9.2vw, 4.4rem);
+  }
+}
+
+@media (max-width: 520px) {
+  html[lang="fr"] .home-hero-title {
+    font-size: clamp(2.25rem, calc(11.6vw - 2px), 3.4rem);
+  }
+}
+
+@media (max-width: 380px) {
+  html[lang="fr"] .home-hero-title {
+    font-size: 2.1rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .brand-top {
+    font-size: 1.02rem;
+  }
+
+  .brand-sub {
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+  }
+
+  .home-hero-title {
+    font-size: 2.1rem;
+  }
+
+  .page-hero-title {
+    font-size: 1.95rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+   14. Not found: scenery behind the message
+   ------------------------------------------------------------------ */
+
+.notfound {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--night);
+}
+
+.notfound-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.notfound-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(72% 72% at 50% 46%, rgba(10, 5, 8, 0.88) 0%, rgba(10, 5, 8, 0.74) 62%, rgba(10, 5, 8, 0.5) 100%),
+    linear-gradient(180deg, rgba(10, 5, 8, 0.5) 0%, rgba(10, 5, 8, 0.16) 30%, rgba(10, 5, 8, 0.56) 100%);
+}
+
+.notfound-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------------
+   15. Print & reduced motion
+   ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .structure-link:hover svg {
+    transform: none;
+  }
+}
+
+@media print {
+  .home-hero,
+  .verse-band,
+  .verse-banner,
+  .hope-pilot,
+  .pilot-teaser {
+    color: #000 !important;
+    background: #fff !important;
+  }
+
+  .home-hero-scene,
+  .home-hero-veil,
+  .verse-band-scene,
+  .verse-band-veil,
+  .verse-banner-scene,
+  .verse-banner-veil,
+  .page-hero-scene,
+  .page-hero-veil,
+  .pilot-scene-frame {
+    display: none !important;
+  }
+
+  .home-hero-title,
+  .verse-band-quote p,
+  .verse-banner-quote,
+  .page-hero-title,
+  .page-hero-lede,
+  .home-hero-lede,
+  .structure-name,
+  .structure-note,
+  .hope-pilot h3,
+  .hope-pilot p,
+  .future-point h3,
+  .future-point p,
+  .faith-body .lead-para,
+  .faith-body p:not(.lead-para),
+  .home-hero-foot p,
+  .home-hero-foot span,
+  .page-hero-meta p,
+  .page-hero-meta span {
+    color: #000 !important;
+  }
+}

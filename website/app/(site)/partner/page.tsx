@@ -1,25 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { useLang, usePageMeta } from "@/lib/i18n";
+import { useLang, PageMeta } from "@/lib/i18n";
 import { PARTNER_LANES } from "@/lib/site";
-import { ArchScene, Icon, type IconName } from "@/components/Art";
+import { Icon, type IconName } from "@/components/Art";
+import { Scenery } from "@/components/Scenery";
+import { VerseBanner } from "@/components/Verse";
 import PartnerForm from "@/components/forms/PartnerForm";
 
 const META = {
   en: {
     title: "Partner · Grow something together",
-    desc: "Churches, community organisations, businesses and foundations: partner with Euleebene Outreach through referrals, resources, mentoring, training and prayer.",
+    desc: "Churches, community organisations, businesses and foundations: partner with Euleebene Global Outreach, a charity foundation, and its undertaking Hope For The Depressed Woman Projects through referrals, resources, mentoring, training and prayer.",
   },
   fr: {
     title: "Devenir partenaire · Grandir ensemble",
-    desc: "Églises, organisations communautaires, entreprises et fondations : devenez partenaire d’Euleebene Outreach par les orientations, les ressources, le mentorat, la formation et la prière.",
+    desc: "Églises, organisations communautaires, entreprises et fondations : devenez partenaire d’Euleebene Global Outreach, fondation caritative, et de son projet Hope For The Depressed Woman Projects par les orientations, les ressources, le mentorat, la formation et la prière.",
   },
 };
 
 const LANE_ICONS: Record<string, IconName> = {
-  church: "heart",
-  ngo: "hands",
+  church: "candle",
+  ngo: "shield",
   business: "sprout",
   foundation: "leaf",
 };
@@ -50,13 +52,16 @@ const PARTNER_STEPS: { title: { en: string; fr: string }; text: { en: string; fr
 
 export default function PartnerPage() {
   const { t, lang, pick } = useLang();
-  usePageMeta(META);
   const fr = lang === "fr";
 
   return (
     <>
+      <PageMeta meta={META} />
       <section className="page-hero page-hero-partner" aria-labelledby="partner-title">
-        <div className="page-hero-bg" aria-hidden="true" />
+        <div className="page-hero-scene" aria-hidden="true">
+          <Scenery variant="path" stars={false} />
+        </div>
+        <div className="page-hero-veil" aria-hidden="true" />
         <div className="wrap page-hero-grid">
           <div className="page-hero-copy">
             <nav className="crumbs" aria-label={t("Breadcrumb", "Fil d’Ariane")}>
@@ -93,9 +98,16 @@ export default function PartnerPage() {
               </Link>
             </div>
           </div>
-          <div className="page-hero-art">
-            <ArchScene variant="partner" />
-          </div>
+        </div>
+        <div className="wrap page-hero-meta">
+          <p>
+            <span>{t("Charity foundation", "Fondation caritative")}</span>
+            Euleebene Global Outreach
+          </p>
+          <p>
+            <span>{t("Current undertaking", "Projet actuel")}</span>
+            Hope For The Depressed Woman Projects
+          </p>
         </div>
       </section>
 
@@ -208,6 +220,8 @@ export default function PartnerPage() {
           </div>
         </div>
       </section>
+
+      <VerseBanner />
     </>
   );
 }

@@ -1,29 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useLang, usePageMeta } from "@/lib/i18n";
+import { useLang, PageMeta } from "@/lib/i18n";
 import { VOLUNTEER_ROLES } from "@/lib/site";
-import { ArchScene, Icon, type IconName } from "@/components/Art";
+import { Icon, type IconName } from "@/components/Art";
+import { Scenery } from "@/components/Scenery";
+import { VerseBanner } from "@/components/Verse";
 import { ContactActions } from "@/components/ContactBits";
 import VolunteerForm from "@/components/forms/VolunteerForm";
 
 const META = {
   en: {
     title: "Volunteer · Lend your hands for a season",
-    desc: "Offer your professional skills to a woman in crisis. Roles for psychologists, counsellors, doctors, nurses, legal advisors, business mentors, social workers and logistics helpers.",
+    desc: "Offer your professional skills through Euleebene Global Outreach, a charity foundation, and its undertaking Hope For The Depressed Woman Projects. Roles for psychologists, counsellors, doctors, nurses, legal advisors, business mentors, social workers and logistics helpers.",
   },
   fr: {
     title: "S’engager · Prêter vos mains pour une saison",
-    desc: "Offrez vos compétences professionnelles à une femme en crise. Rôles pour psychologues, conseillers, médecins, infirmiers, juristes, mentors, travailleurs sociaux et aides logistiques.",
+    desc: "Offrez vos compétences professionnelles par Euleebene Global Outreach, fondation caritative, et son projet Hope For The Depressed Woman Projects. Rôles pour psychologues, conseillers, médecins, infirmiers, juristes, mentors, travailleurs sociaux et aides logistiques.",
   },
 };
 
 const ROLE_ICONS: Record<string, IconName> = {
-  counsellor: "mind",
+  counsellor: "candle",
   medical: "heart",
   livelihood: "sprout",
   legal: "shield",
-  casework: "hands",
+  casework: "file",
   logistics: "door",
 };
 
@@ -53,13 +55,16 @@ const APPLY_STEPS: { title: { en: string; fr: string }; text: { en: string; fr: 
 
 export default function VolunteerPage() {
   const { t, lang, pick } = useLang();
-  usePageMeta(META);
   const fr = lang === "fr";
 
   return (
     <>
+      <PageMeta meta={META} />
       <section className="page-hero page-hero-volunteer" aria-labelledby="volunteer-title">
-        <div className="page-hero-bg" aria-hidden="true" />
+        <div className="page-hero-scene" aria-hidden="true">
+          <Scenery variant="grove" />
+        </div>
+        <div className="page-hero-veil" aria-hidden="true" />
         <div className="wrap page-hero-grid">
           <div className="page-hero-copy">
             <nav className="crumbs" aria-label={t("Breadcrumb", "Fil d’Ariane")}>
@@ -96,9 +101,16 @@ export default function VolunteerPage() {
               </Link>
             </div>
           </div>
-          <div className="page-hero-art">
-            <ArchScene variant="volunteer" />
-          </div>
+        </div>
+        <div className="wrap page-hero-meta">
+          <p>
+            <span>{t("Charity foundation", "Fondation caritative")}</span>
+            Euleebene Global Outreach
+          </p>
+          <p>
+            <span>{t("Current undertaking", "Projet actuel")}</span>
+            Hope For The Depressed Woman Projects
+          </p>
         </div>
       </section>
 
@@ -135,7 +147,7 @@ export default function VolunteerPage() {
                 <div className="role-head">
                   <div className="role-title-row">
                     <span className="role-icon" aria-hidden="true">
-                      <Icon name={ROLE_ICONS[role.id] || "hands"} size={22} />
+                      <Icon name={ROLE_ICONS[role.id] || "heart"} size={22} />
                     </span>
                     <span className="role-tag">{pick(role.tag)}</span>
                   </div>
@@ -235,13 +247,15 @@ export default function VolunteerPage() {
             </div>
             <ContactActions
               tone="light"
-              subject="Euleebene Outreach: Question about volunteering"
-              whatsappText="Hello Euleebene Outreach, I have a question about volunteering."
+              subject="Euleebene Global Outreach: Question about volunteering"
+              whatsappText="Hello Euleebene Global Outreach, I have a question about volunteering."
               emailLabel={t("Write to the team", "Écrire à l’équipe")}
             />
           </div>
         </div>
       </section>
+
+      <VerseBanner />
     </>
   );
 }
