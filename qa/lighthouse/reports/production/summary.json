@@ -1,7 +1,7 @@
 {
-  "baseUrl": "https://website-lake-three-51.vercel.app",
+  "baseUrl": "https://euleebene-global-outreach.vercel.app",
   "label": "production",
-  "ranAt": "2026-12-25T14:35:36.018Z",
+  "ranAt": "2026-12-26T02:42:16.974Z",
   "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "thresholds": {
     "performance": 80,
@@ -15,123 +15,6 @@
       "route": "/",
       "preset": "mobile",
       "scores": {
-        "performance": 92,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "lcp": "2.6 s",
-        "fcp": "1.2 s",
-        "tbt": "240 ms",
-        "cls": "0",
-        "si": "2.6 s"
-      },
-      "failedCategories": [],
-      "exempt": [],
-      "attempts": 1,
-      "attemptLog": [
-        {
-          "scores": {
-            "performance": 92,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "metrics": {
-            "lcp": "2.6 s",
-            "fcp": "1.2 s",
-            "tbt": "240 ms",
-            "cls": "0",
-            "si": "2.6 s"
-          },
-          "failedCategories": []
-        }
-      ],
-      "notableAudits": []
-    },
-    {
-      "route": "/foundation",
-      "preset": "mobile",
-      "scores": {
-        "performance": 94,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "lcp": "2.8 s",
-        "fcp": "1.4 s",
-        "tbt": "150 ms",
-        "cls": "0",
-        "si": "1.5 s"
-      },
-      "failedCategories": [],
-      "exempt": [],
-      "attempts": 1,
-      "attemptLog": [
-        {
-          "scores": {
-            "performance": 94,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "metrics": {
-            "lcp": "2.8 s",
-            "fcp": "1.4 s",
-            "tbt": "150 ms",
-            "cls": "0",
-            "si": "1.5 s"
-          },
-          "failedCategories": []
-        }
-      ],
-      "notableAudits": []
-    },
-    {
-      "route": "/undertakings",
-      "preset": "mobile",
-      "scores": {
-        "performance": 89,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "lcp": "1.9 s",
-        "fcp": "1.2 s",
-        "tbt": "430 ms",
-        "cls": "0",
-        "si": "1.7 s"
-      },
-      "failedCategories": [],
-      "exempt": [],
-      "attempts": 1,
-      "attemptLog": [
-        {
-          "scores": {
-            "performance": 89,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "metrics": {
-            "lcp": "1.9 s",
-            "fcp": "1.2 s",
-            "tbt": "430 ms",
-            "cls": "0",
-            "si": "1.7 s"
-          },
-          "failedCategories": []
-        }
-      ],
-      "notableAudits": []
-    },
-    {
-      "route": "/pilot",
-      "preset": "mobile",
-      "scores": {
         "performance": 95,
         "accessibility": 100,
         "best-practices": 100,
@@ -139,10 +22,10 @@
       },
       "metrics": {
         "lcp": "2.7 s",
-        "fcp": "1.2 s",
-        "tbt": "120 ms",
+        "fcp": "1.1 s",
+        "tbt": "140 ms",
         "cls": "0",
-        "si": "1.4 s"
+        "si": "2.3 s"
       },
       "failedCategories": [],
       "exempt": [],
@@ -157,10 +40,88 @@
           },
           "metrics": {
             "lcp": "2.7 s",
-            "fcp": "1.2 s",
-            "tbt": "120 ms",
+            "fcp": "1.1 s",
+            "tbt": "140 ms",
             "cls": "0",
-            "si": "1.4 s"
+            "si": "2.3 s"
+          },
+          "failedCategories": []
+        }
+      ],
+      "notableAudits": []
+    },
+    {
+      "route": "/undertakings",
+      "preset": "mobile",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcp": "2.0 s",
+        "fcp": "1.2 s",
+        "tbt": "30 ms",
+        "cls": "0",
+        "si": "1.2 s"
+      },
+      "failedCategories": [],
+      "exempt": [],
+      "attempts": 1,
+      "attemptLog": [
+        {
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": "2.0 s",
+            "fcp": "1.2 s",
+            "tbt": "30 ms",
+            "cls": "0",
+            "si": "1.2 s"
+          },
+          "failedCategories": []
+        }
+      ],
+      "notableAudits": []
+    },
+    {
+      "route": "/pilot",
+      "preset": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcp": "1.9 s",
+        "fcp": "1.1 s",
+        "tbt": "60 ms",
+        "cls": "0",
+        "si": "1.1 s"
+      },
+      "failedCategories": [],
+      "exempt": [],
+      "attempts": 1,
+      "attemptLog": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": "1.9 s",
+            "fcp": "1.1 s",
+            "tbt": "60 ms",
+            "cls": "0",
+            "si": "1.1 s"
           },
           "failedCategories": []
         }
@@ -177,128 +138,11 @@
         "seo": 100
       },
       "metrics": {
-        "lcp": "2.1 s",
-        "fcp": "1.2 s",
-        "tbt": "40 ms",
-        "cls": "0",
-        "si": "1.3 s"
-      },
-      "failedCategories": [],
-      "exempt": [],
-      "attempts": 1,
-      "attemptLog": [
-        {
-          "scores": {
-            "performance": 99,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "metrics": {
-            "lcp": "2.1 s",
-            "fcp": "1.2 s",
-            "tbt": "40 ms",
-            "cls": "0",
-            "si": "1.3 s"
-          },
-          "failedCategories": []
-        }
-      ],
-      "notableAudits": []
-    },
-    {
-      "route": "/give",
-      "preset": "mobile",
-      "scores": {
-        "performance": 95,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "lcp": "1.4 s",
-        "fcp": "1.0 s",
-        "tbt": "270 ms",
-        "cls": "0",
-        "si": "1.5 s"
-      },
-      "failedCategories": [],
-      "exempt": [],
-      "attempts": 1,
-      "attemptLog": [
-        {
-          "scores": {
-            "performance": 95,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "metrics": {
-            "lcp": "1.4 s",
-            "fcp": "1.0 s",
-            "tbt": "270 ms",
-            "cls": "0",
-            "si": "1.5 s"
-          },
-          "failedCategories": []
-        }
-      ],
-      "notableAudits": []
-    },
-    {
-      "route": "/volunteer",
-      "preset": "mobile",
-      "scores": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "lcp": "1.9 s",
-        "fcp": "1.0 s",
-        "tbt": "30 ms",
-        "cls": "0",
-        "si": "1.5 s"
-      },
-      "failedCategories": [],
-      "exempt": [],
-      "attempts": 1,
-      "attemptLog": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "metrics": {
-            "lcp": "1.9 s",
-            "fcp": "1.0 s",
-            "tbt": "30 ms",
-            "cls": "0",
-            "si": "1.5 s"
-          },
-          "failedCategories": []
-        }
-      ],
-      "notableAudits": []
-    },
-    {
-      "route": "/partner",
-      "preset": "mobile",
-      "scores": {
-        "performance": 99,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
         "lcp": "2.0 s",
-        "fcp": "1.3 s",
-        "tbt": "30 ms",
+        "fcp": "1.1 s",
+        "tbt": "50 ms",
         "cls": "0",
-        "si": "1.3 s"
+        "si": "1.1 s"
       },
       "failedCategories": [],
       "exempt": [],
@@ -313,8 +157,125 @@
           },
           "metrics": {
             "lcp": "2.0 s",
-            "fcp": "1.3 s",
-            "tbt": "30 ms",
+            "fcp": "1.1 s",
+            "tbt": "50 ms",
+            "cls": "0",
+            "si": "1.1 s"
+          },
+          "failedCategories": []
+        }
+      ],
+      "notableAudits": []
+    },
+    {
+      "route": "/give",
+      "preset": "mobile",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcp": "2.6 s",
+        "fcp": "1.1 s",
+        "tbt": "60 ms",
+        "cls": "0",
+        "si": "1.3 s"
+      },
+      "failedCategories": [],
+      "exempt": [],
+      "attempts": 1,
+      "attemptLog": [
+        {
+          "scores": {
+            "performance": 97,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": "2.6 s",
+            "fcp": "1.1 s",
+            "tbt": "60 ms",
+            "cls": "0",
+            "si": "1.3 s"
+          },
+          "failedCategories": []
+        }
+      ],
+      "notableAudits": []
+    },
+    {
+      "route": "/volunteer",
+      "preset": "mobile",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcp": "1.9 s",
+        "fcp": "1.1 s",
+        "tbt": "90 ms",
+        "cls": "0",
+        "si": "1.2 s"
+      },
+      "failedCategories": [],
+      "exempt": [],
+      "attempts": 1,
+      "attemptLog": [
+        {
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": "1.9 s",
+            "fcp": "1.1 s",
+            "tbt": "90 ms",
+            "cls": "0",
+            "si": "1.2 s"
+          },
+          "failedCategories": []
+        }
+      ],
+      "notableAudits": []
+    },
+    {
+      "route": "/partner",
+      "preset": "mobile",
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcp": "1.9 s",
+        "fcp": "1.1 s",
+        "tbt": "210 ms",
+        "cls": "0",
+        "si": "1.3 s"
+      },
+      "failedCategories": [],
+      "exempt": [],
+      "attempts": 1,
+      "attemptLog": [
+        {
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": "1.9 s",
+            "fcp": "1.1 s",
+            "tbt": "210 ms",
             "cls": "0",
             "si": "1.3 s"
           },
@@ -327,17 +288,17 @@
       "route": "/admin/login",
       "preset": "mobile",
       "scores": {
-        "performance": 98,
+        "performance": 99,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 54
       },
       "metrics": {
-        "lcp": "2.2 s",
+        "lcp": "1.9 s",
         "fcp": "1.2 s",
-        "tbt": "90 ms",
+        "tbt": "80 ms",
         "cls": "0",
-        "si": "1.7 s"
+        "si": "1.3 s"
       },
       "failedCategories": [],
       "exempt": [
@@ -347,17 +308,17 @@
       "attemptLog": [
         {
           "scores": {
-            "performance": 98,
+            "performance": 99,
             "accessibility": 100,
             "best-practices": 100,
             "seo": 54
           },
           "metrics": {
-            "lcp": "2.2 s",
+            "lcp": "1.9 s",
             "fcp": "1.2 s",
-            "tbt": "90 ms",
+            "tbt": "80 ms",
             "cls": "0",
-            "si": "1.7 s"
+            "si": "1.3 s"
           },
           "failedCategories": []
         }
@@ -380,7 +341,7 @@
         "fcp": "0.4 s",
         "tbt": "0 ms",
         "cls": "0",
-        "si": "0.6 s"
+        "si": "0.5 s"
       },
       "failedCategories": [],
       "exempt": [],
@@ -398,46 +359,7 @@
             "fcp": "0.4 s",
             "tbt": "0 ms",
             "cls": "0",
-            "si": "0.6 s"
-          },
-          "failedCategories": []
-        }
-      ],
-      "notableAudits": []
-    },
-    {
-      "route": "/foundation",
-      "preset": "desktop",
-      "scores": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "lcp": "0.5 s",
-        "fcp": "0.4 s",
-        "tbt": "0 ms",
-        "cls": "0",
-        "si": "0.8 s"
-      },
-      "failedCategories": [],
-      "exempt": [],
-      "attempts": 1,
-      "attemptLog": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "metrics": {
-            "lcp": "0.5 s",
-            "fcp": "0.4 s",
-            "tbt": "0 ms",
-            "cls": "0",
-            "si": "0.8 s"
+            "si": "0.5 s"
           },
           "failedCategories": []
         }
@@ -456,9 +378,9 @@
       "metrics": {
         "lcp": "0.5 s",
         "fcp": "0.4 s",
-        "tbt": "0 ms",
+        "tbt": "10 ms",
         "cls": "0",
-        "si": "0.4 s"
+        "si": "0.5 s"
       },
       "failedCategories": [],
       "exempt": [],
@@ -474,9 +396,9 @@
           "metrics": {
             "lcp": "0.5 s",
             "fcp": "0.4 s",
-            "tbt": "0 ms",
+            "tbt": "10 ms",
             "cls": "0",
-            "si": "0.4 s"
+            "si": "0.5 s"
           },
           "failedCategories": []
         }
@@ -485,123 +407,6 @@
     },
     {
       "route": "/pilot",
-      "preset": "desktop",
-      "scores": {
-        "performance": 94,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "lcp": "0.6 s",
-        "fcp": "0.6 s",
-        "tbt": "190 ms",
-        "cls": "0",
-        "si": "1.0 s"
-      },
-      "failedCategories": [],
-      "exempt": [],
-      "attempts": 1,
-      "attemptLog": [
-        {
-          "scores": {
-            "performance": 94,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "metrics": {
-            "lcp": "0.6 s",
-            "fcp": "0.6 s",
-            "tbt": "190 ms",
-            "cls": "0",
-            "si": "1.0 s"
-          },
-          "failedCategories": []
-        }
-      ],
-      "notableAudits": []
-    },
-    {
-      "route": "/get-involved",
-      "preset": "desktop",
-      "scores": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "lcp": "0.7 s",
-        "fcp": "0.5 s",
-        "tbt": "0 ms",
-        "cls": "0",
-        "si": "0.6 s"
-      },
-      "failedCategories": [],
-      "exempt": [],
-      "attempts": 1,
-      "attemptLog": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "metrics": {
-            "lcp": "0.7 s",
-            "fcp": "0.5 s",
-            "tbt": "0 ms",
-            "cls": "0",
-            "si": "0.6 s"
-          },
-          "failedCategories": []
-        }
-      ],
-      "notableAudits": []
-    },
-    {
-      "route": "/give",
-      "preset": "desktop",
-      "scores": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "lcp": "0.6 s",
-        "fcp": "0.4 s",
-        "tbt": "30 ms",
-        "cls": "0",
-        "si": "0.7 s"
-      },
-      "failedCategories": [],
-      "exempt": [],
-      "attempts": 1,
-      "attemptLog": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "metrics": {
-            "lcp": "0.6 s",
-            "fcp": "0.4 s",
-            "tbt": "30 ms",
-            "cls": "0",
-            "si": "0.7 s"
-          },
-          "failedCategories": []
-        }
-      ],
-      "notableAudits": []
-    },
-    {
-      "route": "/volunteer",
       "preset": "desktop",
       "scores": {
         "performance": 100,
@@ -629,6 +434,123 @@
           },
           "metrics": {
             "lcp": "0.6 s",
+            "fcp": "0.4 s",
+            "tbt": "0 ms",
+            "cls": "0",
+            "si": "0.5 s"
+          },
+          "failedCategories": []
+        }
+      ],
+      "notableAudits": []
+    },
+    {
+      "route": "/get-involved",
+      "preset": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcp": "0.5 s",
+        "fcp": "0.4 s",
+        "tbt": "0 ms",
+        "cls": "0",
+        "si": "0.5 s"
+      },
+      "failedCategories": [],
+      "exempt": [],
+      "attempts": 1,
+      "attemptLog": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": "0.5 s",
+            "fcp": "0.4 s",
+            "tbt": "0 ms",
+            "cls": "0",
+            "si": "0.5 s"
+          },
+          "failedCategories": []
+        }
+      ],
+      "notableAudits": []
+    },
+    {
+      "route": "/give",
+      "preset": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcp": "0.7 s",
+        "fcp": "0.4 s",
+        "tbt": "20 ms",
+        "cls": "0",
+        "si": "0.6 s"
+      },
+      "failedCategories": [],
+      "exempt": [],
+      "attempts": 1,
+      "attemptLog": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": "0.7 s",
+            "fcp": "0.4 s",
+            "tbt": "20 ms",
+            "cls": "0",
+            "si": "0.6 s"
+          },
+          "failedCategories": []
+        }
+      ],
+      "notableAudits": []
+    },
+    {
+      "route": "/volunteer",
+      "preset": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcp": "0.5 s",
+        "fcp": "0.4 s",
+        "tbt": "0 ms",
+        "cls": "0",
+        "si": "0.5 s"
+      },
+      "failedCategories": [],
+      "exempt": [],
+      "attempts": 1,
+      "attemptLog": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": "0.5 s",
             "fcp": "0.4 s",
             "tbt": "0 ms",
             "cls": "0",
@@ -692,7 +614,7 @@
         "fcp": "0.4 s",
         "tbt": "0 ms",
         "cls": "0",
-        "si": "0.6 s"
+        "si": "0.5 s"
       },
       "failedCategories": [],
       "exempt": [
@@ -712,7 +634,7 @@
             "fcp": "0.4 s",
             "tbt": "0 ms",
             "cls": "0",
-            "si": "0.6 s"
+            "si": "0.5 s"
           },
           "failedCategories": []
         }
