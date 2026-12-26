@@ -152,7 +152,7 @@ button {
 .theme-night,
 .hero,
 .page-hero,
-.pilot-teaser,
+.pilot-feature,
 .footer,
 .admin-shell {
   --focus: var(--gold-bright);
@@ -261,7 +261,7 @@ ol {
 
 .theme-night,
 .theme-wine,
-.pilot-teaser,
+.pilot-feature,
 .footer,
 .hero,
 .page-hero {
@@ -270,8 +270,8 @@ ol {
 
 .theme-night .display,
 .theme-wine .display,
-.pilot-teaser .display,
-.pilot-teaser .sec-title {
+.pilot-feature .display,
+.pilot-feature .sec-title {
   color: var(--bone);
 }
 
@@ -279,8 +279,8 @@ ol {
 .theme-wine .display em,
 .theme-night .sec-title em,
 .theme-wine .sec-title em,
-.pilot-teaser .display em,
-.pilot-teaser .sec-title em {
+.pilot-feature .display em,
+.pilot-feature .sec-title em {
   color: var(--gold-bright);
 }
 
@@ -359,7 +359,7 @@ ol {
 
 .theme-night .sec-lede,
 .theme-wine .sec-lede,
-.pilot-teaser .sec-lede {
+.pilot-feature .sec-lede {
   color: rgba(var(--bone-rgb), 0.8);
   border-top-color: rgba(var(--gold-rgb), 0.26);
 }
@@ -421,7 +421,7 @@ ol {
 .page-hero .text-link,
 .theme-night .text-link,
 .theme-wine .text-link,
-.pilot-teaser .text-link {
+.pilot-feature .text-link {
   color: var(--gold-bright);
   text-decoration-color: rgba(var(--gold-rgb), 0.42);
 }
@@ -430,7 +430,7 @@ ol {
 .page-hero .text-link:hover,
 .theme-night .text-link:hover,
 .theme-wine .text-link:hover,
-.pilot-teaser .text-link:hover {
+.pilot-feature .text-link:hover {
   color: var(--bone);
   text-decoration-color: currentColor;
 }
@@ -550,7 +550,7 @@ ol {
 .theme-wine .ph,
 .hero .ph,
 .page-hero .ph,
-.pilot-teaser .ph,
+.pilot-feature .ph,
 .footer .ph,
 .notfound .ph {
   color: rgba(var(--bone-rgb), 0.62);

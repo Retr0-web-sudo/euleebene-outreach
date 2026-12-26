@@ -908,37 +908,76 @@
 }
 
 /* ------------------------------------------------------------------
-   11. Home pilot teaser: framed coastal scenery
+   11. Home pilot feature: a dedicated coast-scene section
    ------------------------------------------------------------------ */
 
-.pilot-scene {
-  min-width: 0;
-}
-
-.pilot-scene-frame {
+.pilot-feature {
   position: relative;
-  aspect-ratio: 4 / 3;
+  isolation: isolate;
   overflow: hidden;
-  border: 1px solid rgba(var(--gold-rgb), 0.42);
-  border-radius: var(--radius);
-  background: #120912;
-  box-shadow: 0 34px 70px -40px rgba(0, 0, 0, 0.78);
+  padding-block: clamp(4rem, 8.5vw, 7rem);
+  color: var(--bone);
+  background: var(--night);
+  border-top: 1px solid rgba(var(--gold-rgb), 0.24);
+  border-bottom: 1px solid rgba(var(--gold-rgb), 0.24);
 }
 
-.pilot-scene-caption {
+.pilot-feature-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pilot-feature-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(10, 5, 8, 0.66) 0%, rgba(10, 5, 8, 0.14) 24%, rgba(10, 5, 8, 0) 42%),
+    linear-gradient(90deg, rgba(10, 5, 8, 0.95) 0%, rgba(10, 5, 8, 0.9) 38%, rgba(10, 5, 8, 0.56) 62%, rgba(10, 5, 8, 0.08) 96%),
+    linear-gradient(0deg, rgba(10, 5, 8, 0.92) 0%, rgba(10, 5, 8, 0.36) 22%, rgba(10, 5, 8, 0) 46%);
+}
+
+.pilot-feature-inner {
+  position: relative;
+  z-index: 2;
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.3rem 0.7rem;
-  margin: 0.95rem 0 0;
-  color: rgba(var(--bone-rgb), 0.78);
-  font-size: var(--fs-sm);
-  line-height: 1.5;
+  align-items: center;
+  min-height: clamp(380px, 50vh, 520px);
 }
 
-.pilot-scene-caption span {
-  font-weight: 600;
-  color: var(--gold);
+.pilot-feature-copy {
+  min-width: 0;
+  max-width: 45rem;
+}
+
+.pilot-feature .sec-title {
+  margin: 0 0 1.1rem;
+  color: var(--bone);
+}
+
+.pilot-feature .sec-title em {
+  color: var(--gold-bright);
+}
+
+.pilot-feature .sec-lede {
+  max-width: 46ch;
+  color: rgba(var(--bone-rgb), 0.88);
+  border-top-color: rgba(var(--gold-rgb), 0.3);
+}
+
+.pilot-feature .mini-facts {
+  max-width: 40rem;
+}
+
+.pilot-feature .mini-facts dt {
+  color: rgba(var(--bone-rgb), 0.72);
+}
+
+.pilot-feature .hero-actions {
+  margin-top: clamp(1.5rem, 2.8vw, 2.1rem);
 }
 
 /* ------------------------------------------------------------------
@@ -946,18 +985,6 @@
    ------------------------------------------------------------------ */
 
 @media (max-width: 980px) {
-  .pilot-scene {
-    order: 2;
-  }
-
-  .pilot-copy {
-    order: 1;
-  }
-
-  .pilot-scene-frame {
-    max-width: 34rem;
-  }
-
   .structure-map {
     max-width: 100%;
   }
@@ -1095,6 +1122,20 @@
 
   .verse-banner-quote {
     flex-basis: 100%;
+  }
+
+  .pilot-feature {
+    padding-block: clamp(3.6rem, 10vw, 5rem);
+  }
+
+  .pilot-feature-veil {
+    background:
+      linear-gradient(180deg, rgba(10, 5, 8, 0.74) 0%, rgba(10, 5, 8, 0.62) 40%, rgba(10, 5, 8, 0.9) 100%);
+  }
+
+  .pilot-feature-inner {
+    display: block;
+    min-height: 0;
   }
 
   .page-hero-veil {
@@ -1237,8 +1278,13 @@
     font-size: clamp(1.25rem, 5.2vw, 1.55rem);
   }
 
-  .pilot-scene-frame {
-    aspect-ratio: 5 / 4;
+  .pilot-feature .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pilot-feature .hero-actions .btn {
+    width: 100%;
   }
 }
 
@@ -1373,7 +1419,7 @@ html[lang="fr"] .home-hero-title {
   .verse-band,
   .verse-banner,
   .hope-pilot,
-  .pilot-teaser {
+  .pilot-feature {
     color: #000 !important;
     background: #fff !important;
   }
@@ -1386,7 +1432,8 @@ html[lang="fr"] .home-hero-title {
   .verse-banner-veil,
   .page-hero-scene,
   .page-hero-veil,
-  .pilot-scene-frame {
+  .pilot-feature-scene,
+  .pilot-feature-veil {
     display: none !important;
   }
 
@@ -1407,7 +1454,11 @@ html[lang="fr"] .home-hero-title {
   .home-hero-foot p,
   .home-hero-foot span,
   .page-hero-meta p,
-  .page-hero-meta span {
+  .page-hero-meta span,
+  .pilot-feature .sec-title,
+  .pilot-feature .sec-lede,
+  .pilot-feature .mini-facts dt,
+  .pilot-feature .mini-facts dd {
     color: #000 !important;
   }
 }

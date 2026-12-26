@@ -4,8 +4,8 @@
 
 The website makes that structure unmistakable on every page, in English and French, and gives visitors three concrete ways to stand with women in distress: **give, volunteer or partner**. The first pilot under Hope For The Depressed Woman Projects begins in **Lomé, Togo in January 2027**: four women, with six months of personal follow-up.
 
-- Live site: https://website-lake-three-51.vercel.app
-- Admin workspace: https://website-lake-three-51.vercel.app/admin (password held privately, not in this repository)
+- Live site: https://euleebene-global-outreach.vercel.app
+- Admin workspace: https://euleebene-global-outreach.vercel.app/admin (password held privately, not in this repository)
 - Languages: English and French (toggle in the navigation and mobile menu, remembered in the browser)
 - Editable sponsorship proposal (private, not on the website): `Euleebene-Outreach-Pilot-Proposal.docx`
 
@@ -13,8 +13,7 @@ The website makes that structure unmistakable on every page, in English and Fren
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Full-bleed dawn scenery hero stating the foundation / undertaking relationship, the complete Job 14:7–9 verse band, foundation overview, structure map, the need, who we help (four situations), how we help, Lomé pilot teaser, get involved and contact |
-| `/foundation` | The foundation as umbrella: what a foundation is for, vision, mission, values, faith, rules of accountability, verse banner |
+| `/` | The foundation homepage: full-bleed dawn scenery hero stating the foundation / undertaking relationship, the complete Job 14:7–9 verse band, positioning, mission, vision and values, what a foundation is for, the structure map, faith, the rules for how an undertaking begins, a dedicated Lomé pilot section linking to `/pilot`, get involved and contact |
 | `/undertakings` | Undertakings under the foundation: Hope For The Depressed Woman Projects as the first one, and an honest note that further undertakings are announced only when real, resourced and accountable |
 | `/pilot` | The Lomé pilot: why small, who it is for, the six-month rhythm, the four open places, care and accountability |
 | `/get-involved` | The three ways to stand with her: give, volunteer, partner |
@@ -22,7 +21,7 @@ The website makes that structure unmistakable on every page, in English and Fren
 | `/volunteer` | Six volunteer roles (psychologist or counsellor, medical, livelihood or business mentor, legal, social work or casework, logistics) and an application form |
 | `/partner` | Four partnership lanes (church, NGO, business, foundation) and an inquiry form |
 | `/admin`, `/admin/login` | Private workspace: giving pledges, volunteer applications and partnership inquiries, with status updates and CSV export (noindex) |
-| `/robots.txt`, `/sitemap.xml` | Crawler rules (`/admin` and `/api/` disallowed) and the eight public routes |
+| `/robots.txt`, `/sitemap.xml` | Crawler rules (`/admin` and `/api/` disallowed) and the seven public routes |
 
 ### What the site deliberately does not do
 
@@ -33,7 +32,7 @@ The website makes that structure unmistakable on every page, in English and Fren
 
 ## The rework (v3)
 
-- **Foundation first, undertaking underneath.** The home hero, every interior hero meta row, the structure map and the footer all repeat that Euleebene Global Outreach is the charity foundation and Hope For The Depressed Woman Projects is one of its project undertakings. Dedicated `/foundation` and `/undertakings` pages carry the explanation.
+- **Foundation first, undertaking underneath.** The home hero, every interior hero meta row, the structure map and the footer all repeat that Euleebene Global Outreach is the charity foundation and Hope For The Depressed Woman Projects is one of its project undertakings. The homepage *is* the foundation (positioning, mission, vision, values, pillars, faith, rules) with a dedicated pilot section that links to the full `/pilot` page; `/undertakings` carries the work, and old `/foundation` links permanently redirect to the foundation section of the homepage.
 - **The verse is prominent.** Job 14:7–9 appears in full (King James Version in English, Louis Segond 1910 in French) in a full-bleed verse band over still-water scenery directly under the home hero, and as a compact scenery banner on interior pages that links to the full passage.
 - **Scenery only.** `hero-portrait.jpg` is gone (also removed from the repository). Each scene is drawn once as an original vector master in `website/art-source/scenery/`, with a calmer `-nostars` daytime variant for text-heavy bands, and served as 800w and 1600w WebP files.
 - **Performance.** No SVG artwork is inlined or decoded at runtime: the hero is an eager, preloaded `srcset` image (`fetchpriority="high"`, React 19 emits the matching `<link rel="preload" as="image" imagesrcset=…>`), below-the-fold scenes lazy-load, and the browser picks the 800w file on phones. The page HTML dropped from about 106 KB to about 39 KB, and baking the scenes to WebP removed the multi-second SVG rasterisation that previously delayed first paint on throttled phones. Fonts are the only other heavy first-paint asset, and they are preloaded too.
@@ -47,7 +46,7 @@ The website makes that structure unmistakable on every page, in English and Fren
 - Hand-written CSS design system ("night garden / first light"), split into `website/app/globals.css` and layered files in `website/app/styles/` (tokens/base, fonts, chrome, home, rework, interior, forms, admin, responsive)
 - Fraunces and Source Sans 3, self-hosted (see above)
 - Neon Postgres with `@neondatabase/serverless`; tables are created on first use
-- Deployed on Vercel (project `website`), source on GitHub `Retr0-web-sudo/euleebene-outreach`
+- Deployed on Vercel (project `euleebene-global-outreach`), source on GitHub `Retr0-web-sudo/euleebene-outreach`
 
 ## Local development
 
@@ -108,17 +107,17 @@ npm install
 npx playwright install chromium   # only needed if Chrome is not already installed; the config falls back to system Chrome
 npm test                          # Playwright: UI/UX, accessibility, forms, API, responsiveness, admin
 node lighthouse/run.mjs           # Lighthouse against the local production server (http://127.0.0.1:3000)
-node lighthouse/run.mjs --base=https://website-lake-three-51.vercel.app --label=production
+node lighthouse/run.mjs --base=https://euleebene-global-outreach.vercel.app --label=production
 ```
 
 `npm run test:local` runs the suite against `http://127.0.0.1:3000`; `BASE_URL` overrides the target, so the same suite runs against production. `playwright.config.ts` launches the installed Google Chrome through `executablePath` when Playwright's bundled Chromium is not present.
 
-### Playwright suite (74 tests)
+### Playwright suite (72 tests)
 
 | File | What it covers |
 | --- | --- |
-| `tests/01-public.spec.ts` | Every public route renders with one `h1`, brand chrome, verse and contact details; the hero states the foundation / undertaking relationship verbatim; Job 14:7–9 carries the complete KJV text, citation and version; home section order and structure map; `/foundation` and `/undertakings`; 404; French toggle persistence and French hero line breaks; mobile menu keyboard, focus trap, Escape and language switch; skip link; visible focus; reduced motion |
-| `tests/02-a11y.spec.ts` | axe-core WCAG 2.0/2.1/2.2 A + AA scans on every public route, French home, home at 390 px, the open mobile menu, form error states, admin login, plus best-practice checks on home and foundation |
+| `tests/01-public.spec.ts` | Every public route renders with one `h1`, brand chrome, verse and contact details; the hero states the foundation / undertaking relationship verbatim; Job 14:7–9 carries the complete KJV text, citation and version; foundation-first home section order, foundation content and the dedicated pilot section; the `/foundation` redirect; `/undertakings`; 404; French toggle persistence and French hero line breaks; mobile menu keyboard, focus trap, Escape and language switch; skip link; visible focus; reduced motion |
+| `tests/02-a11y.spec.ts` | axe-core WCAG 2.0/2.1/2.2 A + AA scans on every public route, French home, home at 390 px, the open mobile menu, form error states, admin login, plus best-practice checks on home and key routes |
 | `tests/03-forms.spec.ts` | Giving, volunteer and partner forms: empty-submit errors and focus move, validation, French validation and success, successful submissions with `EOW-G-…`, `EOW-V-…`, `EOW-P-…` references, no password or payment fields |
 | `tests/04-api.spec.ts` | API contract: malformed JSON, 422 field errors, phone-only contact, honeypot silent discard, method rejection, rate limiting, admin API refusing anonymous access, security headers, robots/sitemap, state hand-off |
 | `tests/05-overflow.spec.ts` | No horizontal overflow at 320 to 1440 px across routes, French pages and the open mobile menu; 44 px touch targets; 16 px minimum copy and no clipped inputs on phones |
@@ -130,7 +129,7 @@ Results are written to `qa/reports/` (`playwright-<label>.json`, `.log` and `-st
 
 `qa/lighthouse/run.mjs` runs Lighthouse (12.8) against system Chrome, headless, and writes HTML, JSON and `summary.json` / `summary.md` to `qa/lighthouse/reports/<label>/`.
 
-- Default routes: `/`, `/foundation`, `/undertakings`, `/pilot`, `/get-involved`, `/give`, `/volunteer`, `/partner`, `/admin/login`.
+- Default routes: `/`, `/undertakings`, `/pilot`, `/get-involved`, `/give`, `/volunteer`, `/partner`, `/admin/login`.
 - Default presets: `mobile,desktop` (use `--preset=mobile`, `--preset=desktop` or `--presets=…`; `--routes=/` narrows the run; `--label=` names the report folder).
 - Thresholds (exit code is non-zero if any active category falls below): performance 80, accessibility 95, best practices 95, SEO 95. Override with `--min-performance=`, `--min-accessibility=`, `--min-best-practices=`, `--min-seo=`.
 - **Noisy-host retries.** Simulated mobile scores react strongly to whatever else is using the machine running Lighthouse (on the shared low-end laptop used for this build, unrelated apps occasionally stalled the browser for two seconds, which alone costs a mobile route 15–30 points). A route that misses a threshold is therefore retried, up to 3 attempts in total (`--attempts=`). Every attempt is saved (`<name>.json/html`, `<name>-attempt2.json/html`, …) and listed in `summary.json`; `summary.md` reports the best attempt and how many attempts it took, so nothing is hidden.
@@ -140,7 +139,7 @@ The latest saved results are in `qa/reports/` (Playwright) and `qa/lighthouse/re
 
 ## Deploying
 
-The repository is connected to the Vercel project `website`; the web root is `website/`. To deploy from this machine:
+The repository is connected to the Vercel project `euleebene-global-outreach`; the web root is `website/`. To deploy from this machine:
 
 ```powershell
 cd website

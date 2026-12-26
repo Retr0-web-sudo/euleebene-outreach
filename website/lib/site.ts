@@ -37,7 +37,7 @@ export const CONTACT = {
   flooz: "[Flooz / Moov Money number]",
   intl: "[IBAN / SWIFT / reference]",
   online: "[online giving link]",
-  siteUrl: "https://website-lake-three-51.vercel.app",
+  siteUrl: "https://euleebene-global-outreach.vercel.app",
 };
 
 export const PLACES: boolean[] = [false, false, false, false];

@@ -7,7 +7,6 @@ import { useLang, type Lang } from "@/lib/i18n";
 import { Icon, SproutMark } from "./Art";
 
 const NAV = [
-  { href: "/foundation", key: "foundation", en: "Foundation", fr: "Fondation", active: "/foundation" as string | null },
   { href: "/undertakings", key: "undertakings", en: "Undertakings", fr: "Projets", active: "/undertakings" as string | null },
   { href: "/pilot", key: "pilot", en: "The pilot", fr: "Le pilote", active: "/pilot" as string | null },
   { href: "/get-involved", key: "involved", en: "Get involved", fr: "S’impliquer", active: "involved" as string | null },

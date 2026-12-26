@@ -23,7 +23,7 @@ const TIERS: Tier[] = [
       en: "Holds the mission, receives and records every gift, keeps policy and reports honestly to supporters.",
       fr: "Porte la mission, reçoit et enregistre chaque don, fixe le cadre et rend compte honnêtement aux soutiens.",
     },
-    href: "/foundation",
+    href: "/#foundation",
     cta: { en: "About the foundation", fr: "La fondation" },
   },
   {
@@ -58,7 +58,8 @@ export default function StructureMap({ context = "home" }: { context?: "home" | 
     <ol className="structure-map">
       {TIERS.map((tier) => {
         const onUndertakings = context === "undertakings" && tier.key === "undertaking";
-        const href = onUndertakings ? "#hope" : tier.href;
+        const onHome = context === "home" && tier.key === "foundation";
+        const href = onUndertakings ? "#hope" : onHome ? "#foundation" : tier.href;
         const cta = onUndertakings
           ? { en: "Read about the undertaking", fr: "Lire la présentation du projet" }
           : tier.cta;

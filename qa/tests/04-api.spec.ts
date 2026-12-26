@@ -151,9 +151,9 @@ test.describe.serial("API contract: validation, honeypot and rate limiting", () 
     expect(sitemap.status()).toBe(200);
     const sitemapXml = await sitemap.text();
     const locs = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
-    expect(locs.length).toBe(8);
+    expect(locs.length).toBe(7);
     const paths = locs.map((l) => new URL(l).pathname);
-    for (const route of ["/", "/foundation", "/undertakings", "/pilot", "/get-involved", "/give", "/volunteer", "/partner"]) {
+    for (const route of ["/", "/undertakings", "/pilot", "/get-involved", "/give", "/volunteer", "/partner"]) {
       expect(paths, `sitemap lists ${route}`).toContain(route);
     }
     // The private workspace must not be advertised.

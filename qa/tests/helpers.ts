@@ -34,7 +34,6 @@ export type PublicPage = {
 
 export const PUBLIC_PAGES: PublicPage[] = [
   { path: "/", h1: ["There is hope for a tree."], titlePart: "charity foundation", verseBanner: false },
-  { path: "/foundation", h1: ["A foundation, and the work it carries."], titlePart: "foundation", verseBanner: true },
   { path: "/undertakings", h1: ["The work the foundation carries."], titlePart: "Undertakings", verseBanner: true },
   { path: "/pilot", h1: ["Four women. One pilot. January 2027."], titlePart: "pilot", verseBanner: true },
   { path: "/get-involved", h1: ["Stand with her, your way."], titlePart: "Get involved", verseBanner: true },

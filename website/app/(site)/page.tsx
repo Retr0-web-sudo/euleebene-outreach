@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useLang, PageMeta } from "@/lib/i18n";
-import { BRAND, CRITERIA, HELP_STEPS, PROMISES, VALUES } from "@/lib/site";
+import { BRAND, VALUES } from "@/lib/site";
 import { Icon } from "@/components/Art";
 import { Scenery } from "@/components/Scenery";
 import StructureMap from "@/components/StructureMap";
@@ -19,6 +19,68 @@ const META = {
     desc: "Euleebene Global Outreach est une fondation caritative. Hope For The Depressed Woman Projects, l’un de ses projets, se tient aux côtés des femmes touchées par la dépression, la violence, la pauvreté et l’isolement. Pilote à Lomé, au Togo, dès janvier 2027.",
   },
 };
+
+const PILLARS: Array<{
+  icon: "sprout" | "lock" | "leaf";
+  title: { en: string; fr: string };
+  text: { en: string; fr: string };
+}> = [
+  {
+    icon: "sprout",
+    title: { en: "It holds the mission.", fr: "Elle porte la mission." },
+    text: {
+      en: "The foundation keeps the mission, vision and values steady across every undertaking, so each work serves the same charge and no woman is treated as a means to an end.",
+      fr: "La fondation garde la mission, la vision et les valeurs stables d’un projet à l’autre, afin que chaque œuvre serve la même charge et qu’aucune femme ne soit traitée comme un moyen.",
+    },
+  },
+  {
+    icon: "lock",
+    title: { en: "It guards trust.", fr: "Elle garde la confiance." },
+    text: {
+      en: "Gifts, records, decisions and reports sit with the foundation, not with a single project. Every gift is receipted, every support file kept, and every supporter informed.",
+      fr: "Les dons, les dossiers, les décisions et les rapports appartiennent à la fondation, pas à un seul projet. Chaque don est reçu contre reçu, chaque dossier conservé, chaque soutien informé.",
+    },
+  },
+  {
+    icon: "leaf",
+    title: { en: "It lets each undertaking stay focused.", fr: "Elle laisse chaque projet rester concentré." },
+    text: {
+      en: "Hope For The Depressed Woman Projects does one work well. The foundation carries governance, fundraising and accountability around it, so the team can stay close to the women it serves.",
+      fr: "Hope For The Depressed Woman Projects fait bien une seule chose. La fondation porte autour de lui la gouvernance, la collecte de fonds et la redevabilité, pour que l’équipe reste proche des femmes accompagnées.",
+    },
+  },
+];
+
+const RULES: Array<{ title: { en: string; fr: string }; text: { en: string; fr: string } }> = [
+  {
+    title: { en: "A real need, plainly named.", fr: "Un besoin réel, nommé simplement." },
+    text: {
+      en: "An undertaking starts from a situation we have seen and heard locally, not from a programme designed at a distance.",
+      fr: "Un projet part d’une situation vue et entendue localement, pas d’un programme conçu à distance.",
+    },
+  },
+  {
+    title: { en: "Small enough to keep every promise.", fr: "Assez petit pour tenir chaque promesse." },
+    text: {
+      en: "We would rather do four things well than promise more than we can carry. A new undertaking starts small enough to report accurately.",
+      fr: "Nous préférons faire quatre choses bien plutôt que promettre plus que nous ne pouvons porter. Un nouveau projet commence assez petit pour rendre compte avec exactitude.",
+    },
+  },
+  {
+    title: { en: "Local referrals, written criteria.", fr: "Orientation locale, critères écrits." },
+    text: {
+      en: "Women are invited through churches, community leaders and services, against criteria written down before selection begins.",
+      fr: "Les femmes sont orientées par les Églises, les responsables communautaires et les services, selon des critères écrits avant le début de la sélection.",
+    },
+  },
+  {
+    title: { en: "Records, reports and a way to stop.", fr: "Des dossiers, des rapports, et la possibilité d’arrêter." },
+    text: {
+      en: "Every undertaking keeps support files, receives gifts through the foundation, reports at set intervals and changes course or ends if it cannot deliver.",
+      fr: "Chaque projet tient des dossiers de suivi, reçoit les dons par la fondation, rend compte à intervalles fixes et change de cap ou s’arrête s’il ne peut pas tenir ses engagements.",
+    },
+  },
+];
 
 export default function HomePage() {
   const { t, lang, pick } = useLang();
@@ -53,8 +115,8 @@ export default function HomePage() {
               )}
             </p>
             <div className="home-hero-actions">
-              <Link href="/foundation" className="btn btn-gold btn-lg">
-                {t("Discover the foundation", "Découvrir la fondation")}
+              <Link href="/get-involved" className="btn btn-gold btn-lg">
+                {t("Support the foundation", "Soutenir la fondation")}
                 <Icon name="arrow" size={18} />
               </Link>
               <Link href="#verse" className="text-link">
@@ -86,7 +148,7 @@ export default function HomePage() {
       <VerseBand id="verse" />
 
       {/* ---------------------------------------------------------------- */}
-      {/* Foundation: mission, vision, values                              */}
+      {/* Foundation: positioning, mission, vision, values                  */}
       {/* ---------------------------------------------------------------- */}
       <section id="foundation" className="section theme-paper foundation-intro">
         <div className="wrap">
@@ -131,12 +193,12 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="rework-actions">
-                <Link href="/foundation" className="btn btn-ghost-dark">
-                  {t("About the foundation", "La fondation")}
+                <Link href="/undertakings" className="btn btn-ghost-dark">
+                  {t("Meet the undertaking", "Découvrir le projet porté")}
                   <Icon name="arrow" size={17} />
                 </Link>
-                <Link href="/undertakings" className="text-link">
-                  {t("See the undertakings", "Voir les projets portés")}
+                <Link href="#undertaking-rule" className="text-link">
+                  {t("How an undertaking begins", "Comment naît un projet porté")}
                 </Link>
               </div>
             </div>
@@ -152,6 +214,45 @@ export default function HomePage() {
                 ))}
               </ul>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- */}
+      {/* What a foundation is for                                          */}
+      {/* ---------------------------------------------------------------- */}
+      <section id="identity" className="section theme-sand">
+        <div className="wrap">
+          <header className="sec-head reveal">
+            <h2 className="display sec-title">
+              {fr ? (
+                <>
+                  À quoi sert <em>une fondation.</em>
+                </>
+              ) : (
+                <>
+                  What a foundation <em>is for.</em>
+                </>
+              )}
+            </h2>
+            <p className="sec-lede">
+              {t(
+                "A foundation does not replace the work. It holds the conditions that let the work stay honest, resourced and accountable over time.",
+                "Une fondation ne remplace pas l’œuvre. Elle réunit les conditions qui permettent à l’œuvre de rester honnête, soutenue et redevable dans la durée.",
+              )}
+            </p>
+          </header>
+
+          <div className="pillars-grid">
+            {PILLARS.map((pillar, i) => (
+              <article key={pillar.title.en} className="pillar reveal" style={{ transitionDelay: `${i * 80}ms` }}>
+                <span className="pillar-icon" aria-hidden="true">
+                  <Icon name={pillar.icon} size={26} />
+                </span>
+                <h3 className="display">{pick(pillar.title)}</h3>
+                <p>{pick(pillar.text)}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -186,191 +287,83 @@ export default function HomePage() {
       </section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* The need                                                         */}
+      {/* Faith: inspired, never coercive                                   */}
       {/* ---------------------------------------------------------------- */}
-      <section id="need" className="section theme-night need">
-        <div className="wrap">
-          <header className="sec-head reveal">
+      <section id="faith" className="section theme-night faith-section">
+        <div className="wrap faith-grid">
+          <div className="faith-copy reveal">
             <h2 className="display sec-title">
               {fr ? (
                 <>
-                  Le poids le plus lourd qu’elle porte est souvent <em>le silence.</em>
+                  D’inspiration chrétienne, <em>jamais coercitif.</em>
                 </>
               ) : (
                 <>
-                  The heaviest thing she carries is often <em>silence.</em>
+                  Faith-inspired, <em>never coercive.</em>
                 </>
               )}
             </h2>
             <p className="sec-lede">
               {t(
-                "Behind closed doors, in empty kitchens and in the long months after everything gives way, women carry depression, violence and abandonment with no one safe to call.",
-                "Derrière des portes closes, dans des cuisines vides et durant les longs mois qui suivent l’effondrement, des femmes portent la dépression, la violence et l’abandon sans personne de confiance à appeler.",
+                "We are inspired by the Christian hope that a cut-down tree can sprout again. That hope is the root of our patience, not a condition placed on our help.",
+                "Nous nous inspirons de l’espérance chrétienne qu’un arbre coupé peut reverdir. Cette espérance est la racine de notre patience, non une condition posée à notre aide.",
               )}
             </p>
-          </header>
-
-          <div className="need-grid">
-            <div className="need-story reveal">
-              <p className="lead-para">
-                {t(
-                  "In Lomé, as in cities across the region, crisis lands hardest on women who have no income of their own and no one to call at midnight. The suffering is real, and largely silent: behind closed doors, in empty kitchens, in the long months after a husband leaves, a mother dies, or work never comes.",
-                  "À Lomé, comme dans les villes de la région, la crise frappe plus durement les femmes sans revenu personnel et sans personne à appeler au milieu de la nuit. La souffrance est réelle, et largement silencieuse : derrière les portes closes, dans les cuisines vides, durant les longs mois qui suivent le départ d’un mari, la mort d’une mère ou l’absence de travail.",
-                )}
-              </p>
-              <p>
-                {t(
-                  "Churches and community leaders see these women every week. They know their names, share their bread, and often lack even small funds to do something concrete. This is the woman our undertaking is named for.",
-                  "Les Églises et les responsables communautaires voient ces femmes chaque semaine. Elles connaissent leurs noms, partagent leur pain, et manquent souvent du peu d’argent nécessaire pour agir concrètement. C’est pour elle que notre projet porte son nom.",
-                )}
-              </p>
-            </div>
-
-            <ul className="faces reveal" style={{ transitionDelay: "100ms" }}>
-              <li>
-                <h3>{t("Violence at home.", "La violence à la maison.")}</h3>
-                <p>
-                  {t(
-                    "Abuse leaves a woman without money, often without documents, and frequently without anyone who knows. Fear and shame keep it silent.",
-                    "La violence laisse une femme sans argent, souvent sans papiers, et bien souvent sans personne au courant. La peur et la honte la maintiennent dans le silence.",
-                  )}
-                </p>
-              </li>
-              <li>
-                <h3>{t("Poverty without a lifeline.", "La pauvreté sans filet.")}</h3>
-                <p>
-                  {t(
-                    "With no income and no savings, she cannot feed her children, pay the rent or buy medicine. A single, well-timed help can restart a trade or keep a family housed.",
-                    "Sans revenu ni épargne, elle ne peut pas nourrir ses enfants, payer le loyer ou acheter des médicaments. Une aide concrète, arrivée au bon moment, peut relancer un petit commerce ou garder une famille à l’abri.",
-                  )}
-                </p>
-              </li>
-              <li>
-                <h3>{t("Depression and isolation.", "Dépression et isolement.")}</h3>
-                <p>
-                  {t(
-                    "After abuse, abandonment or loss, despair settles in. It is rarely spoken about, almost never accompanied, and almost never treated.",
-                    "Après la violence, l’abandon ou le deuil, le désespoir s’installe. On en parle rarement, on l’accompagne presque jamais, on le soigne presque jamais.",
-                  )}
-                </p>
-              </li>
-            </ul>
+          </div>
+          <div className="faith-body reveal" style={{ transitionDelay: "100ms" }}>
+            <p className="lead-para">
+              {t(
+                "We serve women of any faith or none.",
+                "Nous servons les femmes de toute foi ou sans foi.",
+              )}
+            </p>
+            <p>
+              {t(
+                "No one is asked to pray, convert or listen to a sermon to receive practical help. Dignity is not a reward for belief.",
+                "Personne n’est tenue de prier, de se convertir ou d’écouter un sermon pour recevoir une aide concrète. La dignité n’est pas une récompense réservée à la foi.",
+              )}
+            </p>
+            <p>
+              {t(
+                "Prayer is welcome from those who offer it. Our promises of confidentiality and non-judgment apply to every woman without exception.",
+                "La prière est bienvenue de celles et ceux qui l’offrent. Nos promesses de confidentialité et de non-jugement s’appliquent à chaque femme sans exception.",
+              )}
+            </p>
           </div>
         </div>
       </section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Who we help                                                      */}
+      {/* How an undertaking begins                                         */}
       {/* ---------------------------------------------------------------- */}
-      <section id="who-we-help" className="section theme-paper">
+      <section id="undertaking-rule" className="section theme-paper">
         <div className="wrap">
           <header className="sec-head reveal">
             <h2 className="display sec-title">
               {fr ? (
                 <>
-                  Vous n’avez pas à prouver que vous <em>souffrez assez.</em>
+                  Comment naît <em>un projet porté.</em>
                 </>
               ) : (
                 <>
-                  You do not have to prove you are <em>suffering enough.</em>
+                  How an undertaking <em>begins.</em>
                 </>
               )}
             </h2>
             <p className="sec-lede">
               {t(
-                "Our help begins with the situation a woman is living through, not with a label. If any of these describes your life, or the life of a woman you know, start here.",
-                "Notre aide commence par la situation que vit une femme, pas par une étiquette. Si l’une de ces réalités décrit votre vie, ou celle d’une femme que vous connaissez, commencez ici.",
+                "The foundation adds a new undertaking only when it can describe the need, the method and the accounting before it begins. Today it carries one.",
+                "La fondation n’ajoute un projet que lorsqu’elle peut en décrire le besoin, la méthode et la reddition de comptes avant de commencer. Aujourd’hui, elle en porte un.",
               )}
             </p>
           </header>
 
-          <div className="criteria-grid">
-            {CRITERIA.map((c, i) => (
-              <article
-                key={c.icon}
-                className="criterion reveal"
-                style={{ transitionDelay: `${i * 70}ms` }}
-              >
-                <span className="criterion-icon" aria-hidden="true">
-                  <Icon name={c.icon} size={28} />
-                </span>
-                <div>
-                  <h3>{pick(c.title)}</h3>
-                  <p>{pick(c.text)}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="promise-band reveal">
-            <div className="promise-band-head">
-              <h3 className="display">
-                {fr ? (
-                  <>
-                    Notre promesse à <em>chaque femme.</em>
-                  </>
-                ) : (
-                  <>
-                    Our promise to <em>every woman.</em>
-                  </>
-                )}
-              </h3>
-              <p>
-                {t(
-                  "These are not conditions. They are the ground she stands on.",
-                  "Ce ne sont pas des conditions. C’est le sol sur lequel elle se tient.",
-                )}
-              </p>
-            </div>
-            <ul className="promise-list">
-              {PROMISES.map((p) => (
-                <li key={p.en}>
-                  <Icon name="check" size={18} />
-                  <span>{pick(p)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------------------------------------------------------- */}
-      {/* How we help                                                      */}
-      {/* ---------------------------------------------------------------- */}
-      <section id="how-we-help" className="section theme-sand">
-        <div className="wrap">
-          <header className="sec-head reveal">
-            <h2 className="display sec-title">
-              {fr ? (
-                <>
-                  Nous apportons de l’eau, puis nous <em>revenons.</em>
-                </>
-              ) : (
-                <>
-                  We bring water, and then we <em>come back.</em>
-                </>
-              )}
-            </h2>
-            <p className="sec-lede">
-              {t(
-                "Our help is practical, personal and followed through. These are the four movements of every woman’s journey with Hope For The Depressed Woman Projects.",
-                "Notre aide est concrète, personnelle et menée jusqu’au bout. Voici les quatre temps du chemin parcouru avec chaque femme par Hope For The Depressed Woman Projects.",
-              )}
-            </p>
-          </header>
-
-          <div className="steps-grid">
-            {HELP_STEPS.map((step, i) => (
-              <article
-                key={step.title.en}
-                className="step reveal"
-                style={{ transitionDelay: `${i * 80}ms` }}
-              >
-                <span className="step-icon" aria-hidden="true">
-                  <Icon name={step.icon} size={26} />
-                </span>
-                <h3>{pick(step.title)}</h3>
-                <p>{pick(step.text)}</p>
+          <div className="rules-grid">
+            {RULES.map((rule, i) => (
+              <article key={rule.title.en} className="rule reveal" style={{ transitionDelay: `${i * 70}ms` }}>
+                <span className="rule-mark" aria-hidden="true" />
+                <h3 className="display">{pick(rule.title)}</h3>
+                <p>{pick(rule.text)}</p>
               </article>
             ))}
           </div>
@@ -378,24 +371,17 @@ export default function HomePage() {
       </section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Pilot teaser                                                     */}
+      {/* Dedicated pilot section: the coast scene, facts, one way in      */}
       {/* ---------------------------------------------------------------- */}
-      <section className="section pilot-teaser" aria-labelledby="pilot-teaser-title">
-        <div className="wrap pilot-grid">
-          <div className="pilot-scene reveal">
-            <div className="pilot-scene-frame">
-              <Scenery variant="coast" lazy />
-            </div>
-            <p className="pilot-scene-caption">
-              <span>{t("The Lomé pilot", "Le pilote de Lomé")}</span>
-              {t(
-                "Where the first undertaking begins, in January 2027.",
-                "Où le premier projet commence, en janvier 2027.",
-              )}
-            </p>
-          </div>
-          <div className="pilot-copy reveal" style={{ transitionDelay: "100ms" }}>
-            <h2 id="pilot-teaser-title" className="display sec-title">
+      <section id="pilot" className="pilot-feature" aria-labelledby="pilot-feature-title">
+        <div className="pilot-feature-scene" aria-hidden="true">
+          <Scenery variant="coast" lazy />
+        </div>
+        <div className="pilot-feature-veil" aria-hidden="true" />
+
+        <div className="wrap pilot-feature-inner">
+          <div className="pilot-feature-copy">
+            <h2 id="pilot-feature-title" className="display sec-title">
               {fr ? (
                 <>
                   La première graine est un <em>pilote à Lomé.</em>
@@ -441,7 +427,7 @@ export default function HomePage() {
       </section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Get involved                                                     */}
+      {/* Get involved                                                      */}
       {/* ---------------------------------------------------------------- */}
       <section id="get-involved" className="section theme-paper">
         <div className="wrap">

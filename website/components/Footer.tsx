@@ -36,7 +36,7 @@ export default function Footer() {
 
           <div className="footer-col">
             <h2 className="footer-h">{t("The foundation", "La fondation")}</h2>
-            <Link href="/foundation">{t("About the foundation", "La fondation")}</Link>
+            <Link href="/#foundation">{t("About the foundation", "La fondation")}</Link>
             <Link href="/undertakings">{t("Undertakings", "Projets portés")}</Link>
             <Link href="/undertakings#hope">{t("Hope For The Depressed Woman Projects", "Hope For The Depressed Woman Projects")}</Link>
             <Link href="/pilot">{t("The Lomé pilot", "Le pilote de Lomé")}</Link>

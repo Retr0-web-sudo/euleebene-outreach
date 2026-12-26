@@ -6,7 +6,6 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || CONTACT.siteUrl).replace(/\
 /** Public routes only. The admin workspace is never listed. */
 const ROUTES: Array<{ path: string; priority: number }> = [
   { path: "", priority: 1 },
-  { path: "/foundation", priority: 0.9 },
   { path: "/undertakings", priority: 0.9 },
   { path: "/pilot", priority: 0.8 },
   { path: "/get-involved", priority: 0.8 },

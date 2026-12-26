@@ -736,59 +736,7 @@
   line-height: 1.64;
 }
 
-/* Pilot teaser band */
-
-.pilot-teaser {
-  overflow: hidden;
-  padding-block: clamp(4rem, 7.5vw, 7rem);
-  color: var(--bone);
-  background:
-    radial-gradient(58% 84% at 18% 50%, rgba(var(--gold-rgb), 0.15), transparent 58%),
-    radial-gradient(58% 80% at 92% 12%, rgba(90, 30, 51, 0.7), transparent 62%),
-    linear-gradient(160deg, #3d1424 0%, #2e0f1d 58%, #220b16 100%);
-}
-
-.pilot-teaser::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(1.5px 1.5px at 8% 22%, rgba(var(--gold-rgb), 0.5), transparent 100%),
-    radial-gradient(1px 1px at 42% 10%, rgba(var(--bone-rgb), 0.42), transparent 100%),
-    radial-gradient(1.4px 1.4px at 94% 30%, rgba(var(--gold-rgb), 0.42), transparent 100%);
-  opacity: 0.75;
-  pointer-events: none;
-}
-
-.pilot-grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
-  gap: clamp(2rem, 6vw, 5rem);
-  align-items: center;
-}
-
-.pilot-art {
-  min-width: 0;
-}
-
-.pilot-art .arch-scene {
-  width: min(100%, 390px);
-  margin-inline: auto;
-}
-
-.pilot-copy {
-  min-width: 0;
-}
-
-.pilot-copy .sec-title {
-  margin-bottom: 1rem;
-}
-
-.pilot-copy .sec-lede {
-  max-width: 52ch;
-}
+/* Pilot facts: used in the dedicated home pilot section */
 
 .mini-facts {
   display: grid;
@@ -997,6 +945,6 @@
 
 .theme-night .contact-note,
 .theme-wine .contact-note,
-.pilot-teaser .contact-note {
+.pilot-feature .contact-note {
   color: rgba(var(--bone-rgb), 0.72);
 }

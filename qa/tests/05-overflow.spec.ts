@@ -72,7 +72,7 @@ test.describe("Responsive layout: no horizontal overflow at any width", () => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto("/", { waitUntil: "load" });
       await page.evaluate(() => localStorage.setItem("eow-lang", "fr"));
-      for (const route of ["/", "/foundation", "/undertakings", "/pilot", "/get-involved", "/give", "/volunteer", "/partner"]) {
+      for (const route of ["/", "/undertakings", "/pilot", "/get-involved", "/give", "/volunteer", "/partner"]) {
         await page.goto(route, { waitUntil: "load" });
         await expect(page.locator("html")).toHaveAttribute("lang", "fr");
         await revealAll(page);
@@ -102,7 +102,7 @@ test.describe("Responsive layout: no horizontal overflow at any width", () => {
 test.describe("Touch targets and legibility", () => {
   test("interactive controls meet the 44px target on phone widths", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    const routes = ["/", "/foundation", "/undertakings", "/pilot", "/get-involved", "/give", "/volunteer", "/partner"];
+    const routes = ["/", "/undertakings", "/pilot", "/get-involved", "/give", "/volunteer", "/partner"];
     for (const route of routes) {
       await page.goto(route, { waitUntil: "load" });
       await revealAll(page);

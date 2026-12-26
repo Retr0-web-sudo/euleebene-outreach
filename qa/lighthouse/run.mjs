@@ -5,7 +5,7 @@
  *   node lighthouse/run.mjs                       # local run, mobile + desktop
  *   node lighthouse/run.mjs --preset=mobile       # one preset
  *   node lighthouse/run.mjs --routes=/ --preset=mobile --label=probe
- *   node lighthouse/run.mjs --base=https://website-lake-three-51.vercel.app --label=production
+ *   node lighthouse/run.mjs --base=https://euleebene-global-outreach.vercel.app --label=production
  *
  * Writes HTML + JSON reports to qa/lighthouse/reports/<label>/ and a
  * machine-readable summary to qa/lighthouse/reports/<label>/summary.json
@@ -41,7 +41,7 @@ function arg(name, fallback) {
 const BASE = (arg("base", process.env.BASE_URL || "http://127.0.0.1:3000")).replace(/\/$/, "");
 const LABEL = arg("label", /^https?:\/\/(127\.0\.0\.1|localhost)/.test(BASE) ? "local" : "production");
 const PRESETS = arg("presets", arg("preset", "mobile,desktop")).split(",").map((s) => s.trim()).filter(Boolean);
-const ROUTES = arg("routes", "/,/foundation,/undertakings,/pilot,/get-involved,/give,/volunteer,/partner,/admin/login")
+const ROUTES = arg("routes", "/,/undertakings,/pilot,/get-involved,/give,/volunteer,/partner,/admin/login")
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);

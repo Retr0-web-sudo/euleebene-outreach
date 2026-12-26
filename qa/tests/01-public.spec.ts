@@ -37,7 +37,6 @@ test.describe("Public pages: render, brand, verse and contact", () => {
       await expect(page.locator("header.nav .brand")).toContainText("Euleebene");
       await expect(page.locator("header.nav .brand")).toContainText("Global Outreach");
       const nav = page.locator("header.nav nav.nav-links");
-      await expect(nav.getByRole("link", { name: "Foundation", exact: true })).toHaveAttribute("href", "/foundation");
       await expect(nav.getByRole("link", { name: "Undertakings", exact: true })).toHaveAttribute("href", "/undertakings");
       await expect(nav.getByRole("link", { name: "The pilot", exact: true })).toHaveAttribute("href", "/pilot");
       await expect(nav.getByRole("link", { name: "Get involved", exact: true })).toHaveAttribute("href", "/get-involved");
@@ -102,7 +101,7 @@ test.describe("Home: positioning, verse band and structure", () => {
     // One primary CTA plus a verse link, nothing more.
     await expect(page.locator(".home-hero-actions a")).toHaveCount(2);
     await expect(page.locator(".home-hero-actions .btn")).toHaveCount(1);
-    await expect(page.locator(".home-hero-actions .btn")).toHaveAttribute("href", "/foundation");
+    await expect(page.locator(".home-hero-actions .btn")).toHaveAttribute("href", "/get-involved");
     await expect(page.locator(".home-hero-actions .text-link")).toHaveAttribute("href", "#verse");
     // Hero foot meta: three plain facts, no KPI strip.
     await expect(page.locator(".home-hero-foot p")).toHaveCount(3);
@@ -138,7 +137,7 @@ test.describe("Home: positioning, verse band and structure", () => {
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.goto("/", { waitUntil: "load" });
     const order = await page.evaluate(() => {
-      const selectors = [".home-hero", "#verse", "#foundation", "#structure", "#need", "#who-we-help", "#how-we-help", ".pilot-teaser", "#get-involved"];
+      const selectors = [".home-hero", "#verse", "#foundation", "#identity", "#structure", "#faith", "#undertaking-rule", "#pilot", "#get-involved"];
       return selectors.map((sel) => {
         const el = document.querySelector(sel);
         return { sel, top: el ? Math.round(el.getBoundingClientRect().top + window.scrollY) : -1 };
@@ -163,15 +162,17 @@ test.describe("Home: positioning, verse band and structure", () => {
     await expect(tiers.nth(1)).toContainText(BRAND_UNDERTAKING);
     await expect(tiers.nth(2)).toContainText("Its first pilot");
     await expect(tiers.nth(2)).toContainText("Lomé, Togo · January 2027");
-    await expect(tiers.nth(0).locator("a")).toHaveAttribute("href", "/foundation");
+    await expect(tiers.nth(0).locator("a")).toHaveAttribute("href", "#foundation");
     await expect(tiers.nth(1).locator("a")).toHaveAttribute("href", "/undertakings");
     await expect(tiers.nth(2).locator("a")).toHaveAttribute("href", "/pilot");
   });
 
-  test("foundation section and pilot teaser show the right content and scenery", async ({ page }) => {
+  test("foundation sections and the dedicated pilot feature carry the right content and scenery", async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.goto("/", { waitUntil: "load" });
     await revealAll(page);
+
+    // The homepage is the foundation: positioning, mission, vision, values.
     const foundation = page.locator("#foundation");
     await expect(foundation.locator(".positioning-statement")).toContainText(POSITIONING_EN);
     await expect(foundation.locator(".value-list li")).toHaveCount(4);
@@ -179,45 +180,49 @@ test.describe("Home: positioning, verse band and structure", () => {
     await expect(foundation).toContainText("Our vision");
     await expect(foundation.locator(".mission-values")).toBeVisible();
 
-    const teaser = page.locator(".pilot-teaser");
-    await expect(teaser.locator(".pilot-scene-frame img.scenery")).toHaveCount(1);
-    await expect(teaser.locator(".mini-facts div")).toHaveCount(4);
-    await expect(teaser).toContainText("four women, beginning in January 2027, with six months");
-    await expect(teaser.locator('a[href="/pilot"]')).toBeVisible();
+    // What a foundation is for: three pillars.
+    await expect(page.locator("#identity .pillar")).toHaveCount(3);
+
+    // Faith: inspired, never coercive.
+    const faith = page.locator("#faith");
+    await expect(faith).toContainText("cut-down tree");
+    await expect(faith).toContainText("women of any faith or none");
+
+    // How an undertaking begins: four rules.
+    await expect(page.locator("#undertaking-rule .rule")).toHaveCount(4);
+
+    // The dedicated pilot section: coast scenery, four facts, one way in.
+    const pilot = page.locator("#pilot.pilot-feature");
+    await expect(pilot).toBeVisible();
+    await expect(pilot.locator("img.scenery")).toHaveCount(1);
+    await expect(pilot.locator(".mini-facts div")).toHaveCount(4);
+    await expect(pilot).toContainText("four women, beginning in January 2027, with six months");
+    await expect(pilot.locator('.hero-actions a[href="/pilot"]')).toBeVisible();
+    // The full pilot page link is the section's only outbound action.
+    await expect(pilot.locator("a")).toHaveCount(1);
   });
 
-  test("who we help covers the four situations by icon and name", async ({ page }) => {
+  test("get involved offers the three ways with a card each", async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.goto("/", { waitUntil: "load" });
     await revealAll(page);
-    const criteria = page.locator("#who-we-help .criterion");
-    await expect(criteria).toHaveCount(4);
-    const text = norm(await page.locator("#who-we-help").innerText());
-    for (const phrase of ["Struggling single mothers", "Depression and mental-health struggles", "Women facing abuse or violence", "Isolated and without support"]) {
-      expect(text).toContain(phrase);
-    }
-    await expect(page.locator("#how-we-help .step")).toHaveCount(4);
     await expect(page.locator("#get-involved .involve")).toHaveCount(3);
     await expect(page.locator("#get-involved .involve-link")).toHaveCount(3);
+    const hrefs = await page.locator("#get-involved .involve-link").evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+    expect(hrefs).toEqual(["/give", "/volunteer", "/partner"]);
+    await expect(page.locator("#get-involved .contact-band")).toBeVisible();
   });
 });
 
-test.describe("Foundation and Undertakings pages", () => {
-  test("/foundation explains what a foundation is for, its mission, values, faith and rules", async ({ page }) => {
-    await page.setViewportSize({ width: 1366, height: 900 });
+test.describe("Foundation redirect and Undertakings page", () => {
+  test("/foundation permanently redirects to the foundation section on the homepage", async ({ page, request }) => {
+    const res = await request.get("/foundation", { maxRedirects: 0 });
+    expect(res.status()).toBe(308);
+    expect(res.headers().location).toContain("/#foundation");
     await page.goto("/foundation", { waitUntil: "load" });
-    await revealAll(page);
-    await expect(page.locator(".page-hero-lede").first()).toHaveText(POSITIONING_EN);
-    await expect(page.locator(".page-hero-meta p")).toHaveCount(2);
-    await expect(page.locator(".pillars-grid .pillar")).toHaveCount(3);
-    await expect(page.locator(".rules-grid .rule")).toHaveCount(4);
-    await expect(page.locator(".value-list li")).toHaveCount(4);
-    await expect(page.locator(".faith-section")).toContainText("cut-down tree");
-    await expect(page.locator(".faith-section")).toContainText("women of any faith or none");
-    await expect(page.locator(".verse-banner")).toBeVisible();
-    await expect(page.locator(".verse-banner")).toContainText("Job 14:7");
-    // CTA at the foot of the page leads to the undertaking.
-    await expect(page.locator("main a[href='/undertakings']").first()).toBeVisible();
+    await expect(page).toHaveURL(/\/#foundation$/);
+    await expect(page.locator("#foundation")).toBeVisible();
+    await expect(page.locator("#pilot.pilot-feature")).toBeVisible();
   });
 
   test("/undertakings frames Hope as one undertaking under the foundation and is honest about the future", async ({ page }) => {
@@ -288,7 +293,6 @@ test.describe("Language toggle (EN / FR)", () => {
 
     await page.locator("header.nav .lang-btn", { hasText: "FR" }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "fr");
-    await expect(page.locator("header.nav")).toContainText("Fondation");
     await expect(page.locator("header.nav")).toContainText("Projets");
     await expect(page.locator("header.nav")).toContainText("Le pilote");
     await expect(page.locator("header.nav")).toContainText("S’impliquer");
@@ -321,7 +325,6 @@ test.describe("Language toggle (EN / FR)", () => {
     // And back to English.
     await page.locator("header.nav .lang-btn", { hasText: "EN" }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.locator("header.nav")).toContainText("Foundation");
     await expect(page.locator(".verse-banner")).toContainText("King James Version");
   });
 
@@ -349,7 +352,7 @@ test.describe("Mobile menu: keyboard and focus", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test("opens with keyboard, traps Tab, closes on Escape and returns focus", async ({ page }) => {
-    await page.goto("/foundation", { waitUntil: "load" });
+    await page.goto("/", { waitUntil: "load" });
     const burger = page.locator("button.burger");
     const menu = page.locator("#mobile-menu");
     await expect(burger).toBeVisible();
@@ -365,7 +368,7 @@ test.describe("Mobile menu: keyboard and focus", () => {
     // Focus lands inside the menu.
     await expect.poll(() => page.evaluate(() => document.activeElement?.closest("#mobile-menu") !== null)).toBe(true);
 
-    // Reading order: four primary links, Donate, then EN and FR.
+    // Reading order: three primary links, Donate, then EN and FR.
     // Visible labels only (the language buttons carry screen-reader-only full names).
     const focusables = await menu.locator("a[href], button:not([disabled])").evaluateAll((els) =>
       els.map((e) => {
@@ -378,8 +381,8 @@ test.describe("Mobile menu: keyboard and focus", () => {
         return visible;
       })
     );
-    expect(focusables.slice(0, 5)).toEqual(["Foundation", "Undertakings", "The pilot", "Get involved", "Donate"]);
-    expect(focusables.slice(5)).toEqual(["EN", "FR"]);
+    expect(focusables.slice(0, 4)).toEqual(["Undertakings", "The pilot", "Get involved", "Donate"]);
+    expect(focusables.slice(4)).toEqual(["EN", "FR"]);
     // The language buttons keep full names for assistive technology.
     await expect(menu.locator(".lang-btn").first()).toHaveAccessibleName("English");
     await expect(menu.locator(".lang-btn").nth(1)).toHaveAccessibleName("Français");
@@ -392,7 +395,7 @@ test.describe("Mobile menu: keyboard and focus", () => {
       expect(inside, `focus stays in menu after Tab ${i + 1}`).toBe(true);
     }
     const wrapped = await page.evaluate(() => (document.activeElement?.textContent || "").trim());
-    expect(wrapped).toBe("Foundation");
+    expect(wrapped).toBe("Undertakings");
 
     // Shift+Tab wraps backwards to the last item.
     await page.keyboard.press("Shift+Tab");

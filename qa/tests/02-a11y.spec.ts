@@ -73,10 +73,10 @@ test.describe("Accessibility (axe-core, WCAG 2.0/2.1/2.2 A + AA)", () => {
 
   test("open mobile menu has no WCAG A/AA violations", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/foundation", { waitUntil: "load" });
+    await page.goto("/undertakings", { waitUntil: "load" });
     await page.locator("button.burger").click();
     await expect(page.locator("#mobile-menu")).toHaveAttribute("aria-hidden", "false");
-    const violations = await audit(page, "/foundation (mobile menu open)", WCAG);
+    const violations = await audit(page, "/undertakings (mobile menu open)", WCAG);
     if (violations.length) console.log("[axe] mobile menu:", JSON.stringify(violations, null, 2));
     expect(violations).toEqual([]);
   });
@@ -100,10 +100,10 @@ test.describe("Accessibility (axe-core, WCAG 2.0/2.1/2.2 A + AA)", () => {
     expect(violations).toEqual([]);
   });
 
-  test("best-practice audit on home and foundation (landmarks, headings, names)", async ({ page }) => {
+  test("best-practice audit on home and key routes (landmarks, headings, names)", async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 900 });
     const found: Record<string, Slim[]> = {};
-    for (const route of ["/", "/foundation", "/undertakings", "/pilot", "/get-involved"]) {
+    for (const route of ["/", "/undertakings", "/pilot", "/get-involved"]) {
       await page.goto(route, { waitUntil: "load" });
       await revealAll(page);
       const res = await new AxeBuilder({ page }).withTags(["best-practice"]).analyze();
