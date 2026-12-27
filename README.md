@@ -2,7 +2,7 @@
 
 > **Euleebene Global Outreach is a charity foundation. Hope For The Depressed Woman Projects is one of its project undertakings.**
 
-The website makes that structure unmistakable on every page, in English and French, and gives visitors three concrete ways to stand with women in distress: **give, volunteer or partner**. The first pilot under Hope For The Depressed Woman Projects begins in **Lomé, Togo in January 2027**: four women, with six months of personal follow-up.
+The website makes that structure unmistakable on every page, in English and French, and gives visitors three concrete ways to stand with women in distress: **give, volunteer or partner**. The foundation works from **Ghana and Togo (Accra and Lomé)**; the first pilot under Hope For The Depressed Woman Projects begins in **Lomé, Togo in January 2027**: four women, with six months of personal follow-up.
 
 - Live site: https://euleebene-global-outreach.vercel.app
 - Admin workspace: https://euleebene-global-outreach.vercel.app/admin (password held privately, not in this repository)

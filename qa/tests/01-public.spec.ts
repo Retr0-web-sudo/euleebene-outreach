@@ -103,9 +103,10 @@ test.describe("Home: positioning, verse band and structure", () => {
     await expect(page.locator(".home-hero-actions .btn")).toHaveCount(1);
     await expect(page.locator(".home-hero-actions .btn")).toHaveAttribute("href", "/get-involved");
     await expect(page.locator(".home-hero-actions .text-link")).toHaveAttribute("href", "#verse");
-    // Hero foot meta: three plain facts, no KPI strip.
-    await expect(page.locator(".home-hero-foot p")).toHaveCount(3);
+    // Hero foot meta: four plain facts, no KPI strip.
+    await expect(page.locator(".home-hero-foot p")).toHaveCount(4);
     await expect(page.locator(".home-hero-foot")).toContainText("Charity foundation");
+    await expect(page.locator(".home-hero-foot")).toContainText("Accra, Ghana · Lomé, Togo");
     await expect(page.locator(".home-hero-foot")).toContainText("One of its project undertakings");
     await expect(page.locator(".home-hero-foot")).toContainText("Lomé, Togo · January 2027");
   });
@@ -301,6 +302,7 @@ test.describe("Language toggle (EN / FR)", () => {
     const lede = norm(await page.locator(".home-hero-lede").textContent());
     expect(lede).toContain(POSITIONING_FR);
     await expect(page.locator(".home-hero-foot")).toContainText("Fondation caritative");
+    await expect(page.locator(".home-hero-foot")).toContainText("Accra, Ghana · Lomé, Togo");
     await expect(page.locator(".home-hero-foot")).toContainText("L’un de ses projets");
     await expect(page.locator(".home-hero-foot")).toContainText("Lomé, Togo · Janvier 2027");
 

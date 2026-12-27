@@ -1,7 +1,7 @@
 {
   "baseUrl": "http://127.0.0.1:3000",
   "label": "local",
-  "ranAt": "2026-12-26T02:32:15.901Z",
+  "ranAt": "2026-12-27T09:35:09.645Z",
   "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "thresholds": {
     "performance": 80,
@@ -15,15 +15,15 @@
       "route": "/",
       "preset": "mobile",
       "scores": {
-        "performance": 94,
+        "performance": 93,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "lcp": "3.0 s",
+        "lcp": "3.2 s",
         "fcp": "0.9 s",
-        "tbt": "80 ms",
+        "tbt": "70 ms",
         "cls": "0",
         "si": "1.0 s"
       },
@@ -33,15 +33,15 @@
       "attemptLog": [
         {
           "scores": {
-            "performance": 94,
+            "performance": 93,
             "accessibility": 100,
             "best-practices": 100,
             "seo": 100
           },
           "metrics": {
-            "lcp": "3.0 s",
+            "lcp": "3.2 s",
             "fcp": "0.9 s",
-            "tbt": "80 ms",
+            "tbt": "70 ms",
             "cls": "0",
             "si": "1.0 s"
           },
@@ -54,7 +54,7 @@
       "route": "/undertakings",
       "preset": "mobile",
       "scores": {
-        "performance": 94,
+        "performance": 93,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
@@ -62,7 +62,7 @@
       "metrics": {
         "lcp": "3.0 s",
         "fcp": "0.9 s",
-        "tbt": "70 ms",
+        "tbt": "120 ms",
         "cls": "0",
         "si": "0.9 s"
       },
@@ -72,7 +72,7 @@
       "attemptLog": [
         {
           "scores": {
-            "performance": 94,
+            "performance": 93,
             "accessibility": 100,
             "best-practices": 100,
             "seo": 100
@@ -80,7 +80,7 @@
           "metrics": {
             "lcp": "3.0 s",
             "fcp": "0.9 s",
-            "tbt": "70 ms",
+            "tbt": "120 ms",
             "cls": "0",
             "si": "0.9 s"
           },
@@ -101,7 +101,7 @@
       "metrics": {
         "lcp": "3.0 s",
         "fcp": "0.9 s",
-        "tbt": "70 ms",
+        "tbt": "80 ms",
         "cls": "0",
         "si": "0.9 s"
       },
@@ -119,7 +119,7 @@
           "metrics": {
             "lcp": "3.0 s",
             "fcp": "0.9 s",
-            "tbt": "70 ms",
+            "tbt": "80 ms",
             "cls": "0",
             "si": "0.9 s"
           },
@@ -132,7 +132,7 @@
       "route": "/get-involved",
       "preset": "mobile",
       "scores": {
-        "performance": 94,
+        "performance": 95,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
@@ -140,7 +140,7 @@
       "metrics": {
         "lcp": "3.0 s",
         "fcp": "0.9 s",
-        "tbt": "70 ms",
+        "tbt": "60 ms",
         "cls": "0",
         "si": "0.9 s"
       },
@@ -150,7 +150,7 @@
       "attemptLog": [
         {
           "scores": {
-            "performance": 94,
+            "performance": 95,
             "accessibility": 100,
             "best-practices": 100,
             "seo": 100
@@ -158,7 +158,7 @@
           "metrics": {
             "lcp": "3.0 s",
             "fcp": "0.9 s",
-            "tbt": "70 ms",
+            "tbt": "60 ms",
             "cls": "0",
             "si": "0.9 s"
           },
@@ -179,7 +179,7 @@
       "metrics": {
         "lcp": "3.0 s",
         "fcp": "0.9 s",
-        "tbt": "90 ms",
+        "tbt": "70 ms",
         "cls": "0",
         "si": "0.9 s"
       },
@@ -197,7 +197,7 @@
           "metrics": {
             "lcp": "3.0 s",
             "fcp": "0.9 s",
-            "tbt": "90 ms",
+            "tbt": "70 ms",
             "cls": "0",
             "si": "0.9 s"
           },
@@ -218,7 +218,7 @@
       "metrics": {
         "lcp": "3.0 s",
         "fcp": "0.9 s",
-        "tbt": "100 ms",
+        "tbt": "80 ms",
         "cls": "0",
         "si": "0.9 s"
       },
@@ -236,7 +236,7 @@
           "metrics": {
             "lcp": "3.0 s",
             "fcp": "0.9 s",
-            "tbt": "100 ms",
+            "tbt": "80 ms",
             "cls": "0",
             "si": "0.9 s"
           },
@@ -257,7 +257,7 @@
       "metrics": {
         "lcp": "3.0 s",
         "fcp": "0.9 s",
-        "tbt": "100 ms",
+        "tbt": "110 ms",
         "cls": "0",
         "si": "0.9 s"
       },
@@ -275,7 +275,7 @@
           "metrics": {
             "lcp": "3.0 s",
             "fcp": "0.9 s",
-            "tbt": "100 ms",
+            "tbt": "110 ms",
             "cls": "0",
             "si": "0.9 s"
           },
@@ -288,7 +288,7 @@
       "route": "/admin/login",
       "preset": "mobile",
       "scores": {
-        "performance": 95,
+        "performance": 94,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 54
@@ -296,7 +296,7 @@
       "metrics": {
         "lcp": "2.9 s",
         "fcp": "0.9 s",
-        "tbt": "90 ms",
+        "tbt": "120 ms",
         "cls": "0",
         "si": "0.9 s"
       },
@@ -308,7 +308,7 @@
       "attemptLog": [
         {
           "scores": {
-            "performance": 95,
+            "performance": 94,
             "accessibility": 100,
             "best-practices": 100,
             "seo": 54
@@ -316,7 +316,7 @@
           "metrics": {
             "lcp": "2.9 s",
             "fcp": "0.9 s",
-            "tbt": "90 ms",
+            "tbt": "120 ms",
             "cls": "0",
             "si": "0.9 s"
           },
@@ -329,6 +329,84 @@
     },
     {
       "route": "/",
+      "preset": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcp": "0.7 s",
+        "fcp": "0.2 s",
+        "tbt": "0 ms",
+        "cls": "0",
+        "si": "0.3 s"
+      },
+      "failedCategories": [],
+      "exempt": [],
+      "attempts": 1,
+      "attemptLog": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": "0.7 s",
+            "fcp": "0.2 s",
+            "tbt": "0 ms",
+            "cls": "0",
+            "si": "0.3 s"
+          },
+          "failedCategories": []
+        }
+      ],
+      "notableAudits": []
+    },
+    {
+      "route": "/undertakings",
+      "preset": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcp": "0.7 s",
+        "fcp": "0.3 s",
+        "tbt": "0 ms",
+        "cls": "0",
+        "si": "0.3 s"
+      },
+      "failedCategories": [],
+      "exempt": [],
+      "attempts": 1,
+      "attemptLog": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "lcp": "0.7 s",
+            "fcp": "0.3 s",
+            "tbt": "0 ms",
+            "cls": "0",
+            "si": "0.3 s"
+          },
+          "failedCategories": []
+        }
+      ],
+      "notableAudits": []
+    },
+    {
+      "route": "/pilot",
       "preset": "desktop",
       "scores": {
         "performance": 100,
@@ -367,84 +445,6 @@
       "notableAudits": []
     },
     {
-      "route": "/undertakings",
-      "preset": "desktop",
-      "scores": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "lcp": "0.7 s",
-        "fcp": "0.3 s",
-        "tbt": "0 ms",
-        "cls": "0",
-        "si": "0.3 s"
-      },
-      "failedCategories": [],
-      "exempt": [],
-      "attempts": 1,
-      "attemptLog": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "metrics": {
-            "lcp": "0.7 s",
-            "fcp": "0.3 s",
-            "tbt": "0 ms",
-            "cls": "0",
-            "si": "0.3 s"
-          },
-          "failedCategories": []
-        }
-      ],
-      "notableAudits": []
-    },
-    {
-      "route": "/pilot",
-      "preset": "desktop",
-      "scores": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "lcp": "0.7 s",
-        "fcp": "0.2 s",
-        "tbt": "20 ms",
-        "cls": "0",
-        "si": "0.3 s"
-      },
-      "failedCategories": [],
-      "exempt": [],
-      "attempts": 1,
-      "attemptLog": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "metrics": {
-            "lcp": "0.7 s",
-            "fcp": "0.2 s",
-            "tbt": "20 ms",
-            "cls": "0",
-            "si": "0.3 s"
-          },
-          "failedCategories": []
-        }
-      ],
-      "notableAudits": []
-    },
-    {
       "route": "/get-involved",
       "preset": "desktop",
       "scores": {
@@ -456,7 +456,7 @@
       "metrics": {
         "lcp": "0.7 s",
         "fcp": "0.3 s",
-        "tbt": "0 ms",
+        "tbt": "10 ms",
         "cls": "0",
         "si": "0.3 s"
       },
@@ -474,7 +474,7 @@
           "metrics": {
             "lcp": "0.7 s",
             "fcp": "0.3 s",
-            "tbt": "0 ms",
+            "tbt": "10 ms",
             "cls": "0",
             "si": "0.3 s"
           },
@@ -495,7 +495,7 @@
       "metrics": {
         "lcp": "0.7 s",
         "fcp": "0.3 s",
-        "tbt": "0 ms",
+        "tbt": "10 ms",
         "cls": "0",
         "si": "0.3 s"
       },
@@ -513,7 +513,7 @@
           "metrics": {
             "lcp": "0.7 s",
             "fcp": "0.3 s",
-            "tbt": "0 ms",
+            "tbt": "10 ms",
             "cls": "0",
             "si": "0.3 s"
           },

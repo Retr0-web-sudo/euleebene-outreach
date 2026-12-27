@@ -61,8 +61,12 @@ export default function Footer() {
               <EmailLine />
             </p>
             <p>
-              <span className="footer-label">{t("Where we begin", "Où nous commençons")}</span>
-              <span>{t("Lomé, Togo · Pilot beginning January 2027", "Lomé, Togo · Pilote dès janvier 2027")}</span>
+              <span className="footer-label">{t("Where we work", "Où nous travaillons")}</span>
+              <span>{t("Accra, Ghana · Lomé, Togo", "Accra, Ghana · Lomé, Togo")}</span>
+            </p>
+            <p>
+              <span className="footer-label">{t("Where the pilot begins", "Où commence le pilote")}</span>
+              <span>{t("Lomé, Togo · January 2027", "Lomé, Togo · Janvier 2027")}</span>
             </p>
           </div>
         </div>

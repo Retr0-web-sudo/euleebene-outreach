@@ -41,6 +41,8 @@ export const metadata: Metadata = {
     "women in distress",
     "Lomé",
     "Togo",
+    "Accra",
+    "Ghana",
     "faith-inspired charity",
   ],
   openGraph: {

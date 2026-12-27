@@ -20,8 +20,8 @@ const TIERS: Tier[] = [
     role: { en: "The charity foundation", fr: "La fondation caritative" },
     name: { en: BRAND.foundation, fr: BRAND.foundation },
     note: {
-      en: "Holds the mission, receives and records every gift, keeps policy and reports honestly to supporters.",
-      fr: "Porte la mission, reçoit et enregistre chaque don, fixe le cadre et rend compte honnêtement aux soutiens.",
+      en: "Works from Ghana and Togo: Accra and Lomé. Holds the mission, receives and records every gift, and reports honestly to supporters.",
+      fr: "Œuvre depuis le Ghana et le Togo : Accra et Lomé. Porte la mission, reçoit et enregistre chaque don et rend compte honnêtement aux soutiens.",
     },
     href: "/#foundation",
     cta: { en: "About the foundation", fr: "La fondation" },
@@ -42,8 +42,8 @@ const TIERS: Tier[] = [
     role: { en: "Its first pilot", fr: "Son premier pilote" },
     name: { en: "Lomé, Togo · January 2027", fr: "Lomé, Togo · Janvier 2027" },
     note: {
-      en: "Four women, six months of personal follow-up, and a full report at the end.",
-      fr: "Quatre femmes, six mois de suivi personnel et un rapport complet à la fin.",
+      en: "In Lomé alone: four women, six months of personal follow-up, and a full report at the end.",
+      fr: "À Lomé seulement : quatre femmes, six mois de suivi personnel et un rapport complet à la fin.",
     },
     href: "/pilot",
     cta: { en: "Step inside the pilot", fr: "Entrer dans le pilote" },

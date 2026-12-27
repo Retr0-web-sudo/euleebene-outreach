@@ -108,6 +108,10 @@ export default function PartnerPage() {
             <span>{t("Current undertaking", "Projet actuel")}</span>
             Hope For The Depressed Woman Projects
           </p>
+          <p>
+            <span>{t("Where the foundation works", "Où œuvre la fondation")}</span>
+            {t("Accra, Ghana · Lomé, Togo", "Accra, Ghana · Lomé, Togo")}
+          </p>
         </div>
       </section>
 

@@ -80,7 +80,7 @@ export default function GiveMethods() {
 
         <li className="method-row">
           <div className="method-info">
-            <span className="method-label">{t("In person in Lomé", "En personne à Lomé")}</span>
+            <span className="method-label">{t("In person in Ghana or Togo", "En personne au Ghana ou au Togo")}</span>
             <span className="method-value">
               {t("By arrangement with the team.", "Sur rendez-vous avec l’équipe.")}
             </span>

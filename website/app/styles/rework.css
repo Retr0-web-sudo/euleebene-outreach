@@ -163,7 +163,7 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.35rem clamp(1rem, 2.4vw, 2rem);
   padding-block: 1.05rem 1.4rem;
   border-top: 1px solid rgba(var(--gold-rgb), 0.3);
@@ -428,8 +428,8 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.35rem clamp(1rem, 2.4vw, 2rem);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.7rem clamp(1rem, 2.4vw, 2rem);
   margin-top: clamp(2.2rem, 5vw, 3.6rem);
   padding-top: 1.05rem;
   border-top: 1px solid rgba(var(--gold-rgb), 0.3);
@@ -473,6 +473,17 @@
   line-height: 1.24;
   letter-spacing: -0.015em;
   color: var(--ink);
+  text-wrap: pretty;
+}
+
+.foundation-reach {
+  margin: calc(-1 * clamp(1.4rem, 3vw, 2.4rem)) 0 clamp(2.2rem, 4.5vw, 3.6rem);
+  max-width: 52ch;
+  padding-left: clamp(1.1rem, 2.2vw, 1.8rem);
+  border-left: 2px solid rgba(var(--gold-rgb), 0.45);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: rgba(var(--ink-rgb), 0.82);
   text-wrap: pretty;
 }
 
@@ -985,6 +996,11 @@
    ------------------------------------------------------------------ */
 
 @media (max-width: 980px) {
+  .home-hero-foot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem clamp(1rem, 2.4vw, 2rem);
+  }
+
   .structure-map {
     max-width: 100%;
   }

@@ -214,7 +214,7 @@ export default function DonateForm() {
             { value: "flooz", label: t("Flooz or Moov Money", "Flooz ou Moov Money") },
             { value: "intl", label: t("International transfer", "Virement international") },
             { value: "online", label: t("Online giving", "Don en ligne") },
-            { value: "person", label: t("In person in Lomé", "En personne à Lomé") },
+            { value: "person", label: t("In person in Ghana or Togo", "En personne au Ghana ou au Togo") },
           ]}
           error={errors.method}
         />

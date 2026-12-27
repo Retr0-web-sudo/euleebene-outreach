@@ -100,6 +100,10 @@ export default function UndertakingsPage() {
             <span>{t("Current project undertaking", "Projet actuel")}</span>
             {BRAND.undertaking}
           </p>
+          <p>
+            <span>{t("Where the foundation works", "Où œuvre la fondation")}</span>
+            {pick(BRAND.reach)}
+          </p>
         </div>
       </section>
 

@@ -212,6 +212,14 @@ export default function PilotPage() {
             <span>{t("Project undertaking", "Projet porté")}</span>
             Hope For The Depressed Woman Projects
           </p>
+          <p>
+            <span>{t("Where the foundation works", "Où œuvre la fondation")}</span>
+            {t("Accra, Ghana · Lomé, Togo", "Accra, Ghana · Lomé, Togo")}
+          </p>
+          <p>
+            <span>{t("Where this pilot runs", "Où se déroule ce pilote")}</span>
+            {t("Lomé, Togo only", "Lomé, Togo uniquement")}
+          </p>
         </div>
       </section>
 

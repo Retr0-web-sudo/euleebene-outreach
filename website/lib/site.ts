@@ -26,6 +26,12 @@ export const BRAND = {
     en: "Euleebene Global Outreach is a charity foundation. Hope For The Depressed Woman Projects is one of its project undertakings.",
     fr: "Euleebene Global Outreach est une fondation caritative. Hope For The Depressed Woman Projects est l’un de ses projets.",
   } as Localized,
+  /** Where the foundation works: two countries. The pilot is in one city. */
+  reach: {
+    en: "Accra, Ghana · Lomé, Togo",
+    fr: "Accra, Ghana · Lomé, Togo",
+  } as Localized,
+  /** Where the first pilot begins (one city only). */
   place: "Lomé, Togo",
 };
 

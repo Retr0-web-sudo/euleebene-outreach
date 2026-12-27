@@ -12,11 +12,11 @@ import { ContactActions } from "@/components/ContactBits";
 const META = {
   en: {
     title: "Euleebene Global Outreach · A charity foundation standing with women in distress",
-    desc: "Euleebene Global Outreach is a charity foundation. Hope For The Depressed Woman Projects, one of its project undertakings, stands beside women facing depression, abuse, poverty and isolation. Lomé, Togo pilot from January 2027.",
+    desc: "Euleebene Global Outreach is a charity foundation working from Ghana and Togo. Hope For The Depressed Woman Projects, one of its project undertakings, stands beside women facing depression, abuse, poverty and isolation, with its first pilot in Lomé, Togo from January 2027.",
   },
   fr: {
     title: "Euleebene Global Outreach · Une fondation caritative aux côtés des femmes en détresse",
-    desc: "Euleebene Global Outreach est une fondation caritative. Hope For The Depressed Woman Projects, l’un de ses projets, se tient aux côtés des femmes touchées par la dépression, la violence, la pauvreté et l’isolement. Pilote à Lomé, au Togo, dès janvier 2027.",
+    desc: "Euleebene Global Outreach est une fondation caritative qui œuvre depuis le Ghana et le Togo. Hope For The Depressed Woman Projects, l’un de ses projets, se tient aux côtés des femmes touchées par la dépression, la violence, la pauvreté et l’isolement, avec son premier pilote à Lomé, au Togo, dès janvier 2027.",
   },
 };
 
@@ -132,6 +132,10 @@ export default function HomePage() {
             Euleebene Global Outreach
           </p>
           <p>
+            <span>{t("Where the foundation works", "Où œuvre la fondation")}</span>
+            {pick(BRAND.reach)}
+          </p>
+          <p>
             <span>{t("One of its project undertakings", "L’un de ses projets")}</span>
             Hope For The Depressed Woman Projects
           </p>
@@ -174,13 +178,20 @@ export default function HomePage() {
 
           <p className="positioning-statement display reveal">{pick(BRAND.positioning)}</p>
 
+          <p className="foundation-reach reveal">
+            {t(
+              "The foundation works from Ghana and Togo: Accra and Lomé. Its first pilot begins in Lomé, Togo.",
+              "La fondation œuvre depuis le Ghana et le Togo : Accra et Lomé. Son premier pilote commence à Lomé, au Togo.",
+            )}
+          </p>
+
           <div className="mission-grid">
             <div className="mission-main reveal">
               <h3 className="mini-head">{t("Our mission", "Notre mission")}</h3>
               <p className="mission-statement">
                 {t(
-                  "To reach women broken by abuse, poverty and despair with practical help, sustained follow-up and a living message of hope, beginning in Lomé, Togo.",
-                  "Rejoindre les femmes brisées par la violence, la pauvreté et le désespoir par une aide concrète, un suivi durable et un message vivant d’espérance, en commençant à Lomé, au Togo.",
+                  "To reach women broken by abuse, poverty and despair with practical help, sustained follow-up and a living message of hope, beginning in Ghana and Togo.",
+                  "Rejoindre les femmes brisées par la violence, la pauvreté et le désespoir par une aide concrète, un suivi durable et un message vivant d’espérance, en commençant au Ghana et au Togo.",
                 )}
               </p>
               <div className="vision-block">
