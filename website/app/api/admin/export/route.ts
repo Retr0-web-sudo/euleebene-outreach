@@ -2,14 +2,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { ADMIN_COOKIE, verifySessionToken } from "@/lib/auth";
 import { isAdminKind, type AdminKind } from "@/lib/admin-config";
 import { db } from "@/lib/db";
+import { csvCell } from "@/lib/csv";
 
 export const runtime = "nodejs";
-
-function csvCell(value: unknown): string {
-  if (value === null || value === undefined) return "";
-  const text = value instanceof Date ? value.toISOString() : String(value);
-  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-}
 
 async function rowsFor(kind: AdminKind): Promise<Record<string, unknown>[]> {
   const sql = await db();
