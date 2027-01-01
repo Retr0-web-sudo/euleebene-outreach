@@ -63,6 +63,7 @@ Open http://localhost:3000. Other scripts:
 npm run build       # production build
 npm run start       # serve the production build
 npm run typecheck   # TypeScript check
+npm test            # CSV export regression checks (Node.js 24+)
 ```
 
 ### Environment variables
